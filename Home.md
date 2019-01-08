@@ -14,5 +14,5 @@ If you are installing Black Duck on Kubernetes or OpenShift, the recommended app
 
 ## Help with Highly Technical Deployment Tasks
 
-The sidebar on the right provides a list of technical tasks, for example, configuring load balancers, node ports, proxies, etc. These pages are especially useful when wanting to modify a pre-existing Black Duck instance. Please note that unless otherwise specified, these wiki pages apply only to Kubernetes/OpenShift environments.
+The sidebar on the right provides a list of technical tasks, for example, configuring load balancers, node ports, proxies, etc. These pages are especially useful when modifying a _pre-existing_ Black Duck instance. Please note that unless otherwise specified, these wiki pages apply only to Kubernetes/OpenShift environments.
   
