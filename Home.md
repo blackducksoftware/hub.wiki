@@ -6,7 +6,7 @@ This wiki provides guidance with advanced topics relating to installing Black Du
 
 This wiki discusses complex configuration scenarios, and, as such, is not the right place to start when first deploying Black Duck. 
 
-When deploying Black Duck, it is highly recommended to start by reading the [top-level README file](https://github.com/blackducksoftware/hub) in this repository. From there, check out README files in the relevant docker-compose, docker-swarm and kubernetes subdirectories. After that, if installing with Docker Compose or Docker Swarm, check out the installation documentation in the "docs" directory. (See next section for Kubernetes/OpenShift recommendations.)
+When deploying Black Duck, it is highly recommended to start by reading the [top-level README file](https://github.com/blackducksoftware/hub) in this repository. From there, check out README files in the relevant `docker-compose`, `docker-swarm` and `kubernetes` subdirectories. After that, if installing with Docker Compose or Docker Swarm, check out the installation documentation in the `docs` directory. (See next section for Kubernetes/OpenShift recommendations.)
 
 ## Kubernetes and OpenShift
 
