@@ -1,13 +1,10 @@
 ## Getting Started
-
 - **[[Home]]**
-- [[TBD]]
 
-## TBD
-
+## Kubernetes/OpenShift
+#### Installation
+- [[Deprecated Black Duck Installation Instructions for Kubernetes and OpenShift]]
+#### Configuration
 - [[TBD]]
-- [[TBD]]
-
-## TBD
-#### TBD
+#### Troubleshooting
 - [[TBD]]
