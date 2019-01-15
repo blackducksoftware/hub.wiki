@@ -1,6 +1,6 @@
 ## Black Duck Docker Orchestration Wiki
 
-This wiki provides guidance with advanced topics relating to installing Black Duck Docker containers. It complements (but does not in any way replace) the orchestration files and documents contained in this repository. Currently, the majority of pages here relate to Kubernetes/OpenShift (as opposed to Docker Compose and Docker Swarm).
+This wiki provides guidance with advanced topics relating to installing Black Duck Docker containers. This wiki complements (but does not in any way replace) the orchestration files and documents contained in this repository. Currently, the majority of pages here relate to Kubernetes/OpenShift (as opposed to Docker Compose and Docker Swarm).
 
 ## Where to Begin
 
