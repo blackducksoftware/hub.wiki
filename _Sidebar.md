@@ -8,6 +8,7 @@
 - [[Secrets and Passwords]]
 #### Troubleshooting
 - [[Debugging Scan Failures]]
+- [[Performance Diagnostics and Tuning]]
 #### Deprecated
 - [[Deprecated Black Duck Installation Instructions for Kubernetes and OpenShift]]
 - [[Deprecated Black Duck Upgrade Instructions for Kubernetes and OpenShift]]
