@@ -1,4 +1,4 @@
-## Scaling Black Duck
+## Scaling Black Duck in Kubernetes and OpenShift
 
 There are two (and only two) Black Duck services that can be replicated/scaled to improve performance in Kubernetes/OpenShift:
 * Job Runner
