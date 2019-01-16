@@ -7,7 +7,7 @@
 - [[Configuring an Ingress Controller]]
 - [[Secrets and Passwords]]
 #### Troubleshooting
-- [[TBD]]
+- [[Debugging Scan Failures]]
 #### Deprecated
 - [[Deprecated Black Duck Installation Instructions for Kubernetes and OpenShift]]
 - [[Deprecated Black Duck Upgrade Instructions for Kubernetes and OpenShift]]
