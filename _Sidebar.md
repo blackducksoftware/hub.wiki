@@ -4,6 +4,7 @@
 ## Kubernetes/OpenShift
 #### Configuration
 - [[Scaling Black Duck]]
+- [[Configuring an Ingress Controller]]
 #### Troubleshooting
 - [[TBD]]
 #### Deprecated
