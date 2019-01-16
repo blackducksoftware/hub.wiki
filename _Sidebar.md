@@ -9,6 +9,7 @@
 #### Troubleshooting
 - [[Debugging Scan Failures]]
 - [[Performance Diagnostics and Tuning]]
+- [[Tainting Nodes to Fix Infrastructure Issues]]
 #### Deprecated
 - [[Deprecated Black Duck Installation Instructions for Kubernetes and OpenShift]]
 - [[Deprecated Black Duck Upgrade Instructions for Kubernetes and OpenShift]]
