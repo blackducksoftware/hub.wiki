@@ -5,6 +5,7 @@
 #### Configuration
 - [[Scaling Black Duck]]
 - [[Configuring an Ingress Controller]]
+- [[Secrets and Passwords]]
 #### Troubleshooting
 - [[TBD]]
 #### Deprecated
