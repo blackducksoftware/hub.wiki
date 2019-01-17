@@ -76,4 +76,32 @@ There are two methods for specifying an LDAP trust store password:
 
 This configuration is needed only when adding a custom Black Duck web application trust store.
 
+## Environment Variable Visualization
 
+#### Loadbalancer and Proxy settings
+
+A diagram of a typical set of environment variables that would be exported for containers is shown, below:
+
+```
+PUBLIC_HUB_WEBSERVER_HOST=hub.my.company
+PUBLIC_HUB_WEBSERVER_PORT=14085
+volumeMounts:
+- mountPath: /run/secrets
+  name: dir-certs
++-----------------------+            
+|                       |        
+|    nginx (webserver)  |        HUB_PROXY_SCHEME=https           
+|                       |        HUB_PROXY_HOST=proxy.my.company  HUB_PROXY_SCHEME=https
++-----------+-----------|        HUB_PROXY_PORT=8080              HUB_PROXY_HOST=proxy.my.company
+            |                    +-------------------+            HUB_PROXY_PORT=8080
+            |                    |                   |         +--------------+
+            +--------------------+                   |         |   jobrunner  |
+                                 |    webapp         |         +-+------------+
+                                 |                   |              |
+ HUB_PROXY_HOST=proxy.my.company +--------------------       +------+
+ HUB_PROXY_PORT=8080                  |                      |
+      +---------------+               |                      |
+      |  registration |               |   +------+           |
+      +---------------+               +---+ psql +-----------+
+                                          +------+
+```
