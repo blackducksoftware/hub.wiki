@@ -4,7 +4,7 @@ For installing Black Duck in Kubernetes and OpenShift environments, it is highly
 
 The documentation below is provided only for historical purposes, and should not be followed unless instructed to by Synopsys support personnel.
 
-# Deprecated Black Duck Installation Instructions for Kubernetes/OpenShift
+# Deprecated: Black Duck Installation Instructions for Kubernetes/OpenShift
 
 ## Prerequisites
 
