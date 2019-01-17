@@ -2,7 +2,7 @@
 
 The documentation below is provided only for historical purposes, and should not be followed unless instructed to by Synopsys support personnel.
 
-## Upgrading from pre-5.0 Black Duck to the latest Black Duck
+# Deprecated: Upgrading from pre-5.0 Black Duck to the latest Black Duck
 
 In Black Duck 5.0 there was a change to the 'webserver' service that makes it impossible to upgrade simply by "swapping" old Black Duck images with new Black Duck images.
 
