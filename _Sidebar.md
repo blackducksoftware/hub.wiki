@@ -5,6 +5,7 @@
 #### Configuration
 - [[Common Configuration Tasks]]
 - [[Secrets and Passwords]]
+- [[Black Duck Reporting Database]]
 - [[Scaling Black Duck]]
 - [[Configuring an Ingress Controller]]
 #### Troubleshooting
