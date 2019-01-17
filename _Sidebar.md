@@ -3,9 +3,10 @@
 
 ## Kubernetes/OpenShift
 #### Configuration
+- [[Common Configuration Tasks]]
+- [[Secrets and Passwords]]
 - [[Scaling Black Duck]]
 - [[Configuring an Ingress Controller]]
-- [[Secrets and Passwords]]
 #### Troubleshooting
 - [[Debugging Scan Failures]]
 - [[Performance Diagnostics and Tuning]]
