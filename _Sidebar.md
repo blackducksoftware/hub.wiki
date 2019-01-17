@@ -11,6 +11,7 @@
 - [[Performance Diagnostics and Tuning]]
 - [[Tainting Nodes to Fix Infrastructure Issues]]
 #### Deprecated
-- [[_Installation Instructions]](foo)
-- [[Deprecated Black Duck Upgrade Instructions for Kubernetes and OpenShift]]
-- [[Deprecated Black Duck Installation Quick Start for Kubernetes and OpenShift]]
+- [[_Installation Instructions]]
+- [[_Installation Quick Start]]
+- [[_Upgrade Instructions]]
+
