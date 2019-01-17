@@ -27,3 +27,32 @@ After installing Synopsys Operator, you can modify the default Black Duck and Po
 #### Web Server Certificate and Key
 
 If you want to use custom certs for accessing Black Duck, then you may need to use the procedure above to modify the webserver certificate and key.
+
+#### Authenticated Proxy Passwords
+
+If you use an external proxy that requires authentication, you can add the proxy password as a secret to the following services:
+
+* authentication
+* jobrunner
+* registration
+* scan
+* webapp
+
+In each of these pod specifications, you will need to add the secret injection next to the image that is using them, for example:
+
+```
+        image: hub-webapp:4.2.0
+        env:
+            - name: HUB_PROXY_PASSWORD_FILE
+              valueFrom:
+              secretKeyRef:
+                name: db_user
+                key: password
+
+```
+
+This secret references a db_user secret that would be created beforehand, for example:
+
+```
+kubectl create secret generic db_user --from-file=./username.txt --from-file=./password.txt
+```
