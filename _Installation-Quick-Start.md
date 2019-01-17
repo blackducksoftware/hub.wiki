@@ -4,6 +4,8 @@ For installing Black Duck in Kubernetes and OpenShift environments, it is highly
 
 The documentation below is provided only for historical purposes, and should not be followed unless instructed to by Synopsys support personnel.
 
+# Deprecated: Black Duck Installation Quick Start for Kubernetes/OpenShift
+
 ## Quick-start examples: The easiest way to get Black Duck up and running in your Cloud Native environment.
 
 The following two quick starts show how to get Black Duck up 'instantly' for a prototype configuration that you can evolve. 
