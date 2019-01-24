@@ -4,11 +4,11 @@ By default, the Black Duck services you install in a Kubernetes or OpenShift clu
 
 Note: Because there are security considerations when exposing services, please consult your cluster administrator before exposing Black Duck services to the outside world.
 
-#### Use Cases
+## Use Cases
 
 Generally, the two services you might want to expose are the webserver (NGINX) and the database (Postgres). Exposing NGINX will allow you to view the Black Duck web UI from outside the cluster, and exposing Postgres would allow for querying the Black Duck database from outside the cluster.
 
-#### Mechanisms
+## Mechanisms
 
 There are multiple mechanisms for exposing a service in Kubernetes/OpenShift.  Each is described, below.
 
@@ -34,7 +34,7 @@ kubectl expose --namespace=myhub deployment webserver --type=NodePort --port=443
 
 Your administrator can help you define a route if you're using OpenShift.  Make sure to turn on TLS passthrough if going down this road.  You will then likely access your cluster at an URL that OpenShift defined for you, available in the `Routes` UI of your OpenShift console's webapp.
 
-#### Testing an exposed Black Duck installation
+## Testing an exposed Black Duck installation
 
 To view your Black Duck services, type:
 
