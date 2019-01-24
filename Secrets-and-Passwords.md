@@ -73,6 +73,44 @@ You can do so with the commands:
 kubectl secret create WEBSERVER_CUSTOM_CERT_FILE --from-file=<certificate file>
 kubectl secret create WEBSERVER_CUSTOM_KEY_FILE --from-file=<key file>
 ```
+Note: Alternatively you could achieve the same end by creating a configmap/secret that can hold data necessary for injecting your organization's credentials into nginx.  For example:
+
+```
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: ConfigMap
+    metadata:
+      name: certs
+      namespace: customer1
+  data:
+    WEBSERVER_CUSTOM_CERT_FILE: |
+      -----BEGIN CERTIFICATE-----
+      ... (insert certs of your organization here)
+      -----END CERTIFICATE-----
+    WEBSERVER_CUSTOM_KEY_FILE: |
+      -----BEGIN PRIVATE KEY-----
+      ... (insert SSL keys of your organization here)
+      -----END PRIVATE KEY-----
+```
+
+Then create that config map:
+```
+kubectl create -f nginx.yml
+```
+
+And update the nginx pod segment for nginx, adding the following volume/volume-mount pair:
+```
+volumes
+- configMap:
+      defaultMode: 420
+      name: certs
+    name: dir-certs
+...
+volumeMounts:
+- mountPath: /run/secrets
+  name: dir-certs
+```
 
 #### Supporting Custom Certificate Authorities
 
