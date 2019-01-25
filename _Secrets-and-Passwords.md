@@ -1,4 +1,12 @@
-## Managing Secrets and Passwords on Kubernetes and OpenShift
+**Important Note**: The procedure described on this page has been **deprecated**.
+
+This page describes how to manage Black Duck secrets in Kubernetes/OpenShift when Black Duck is *not* deployed with Synopsys Operator. 
+
+Do not use these instructions for Black Duck instances deployed with Synopsys Operator.
+
+The documentation below is provided only for historical purposes, and should not be followed unless instructed to by Synopsys support personnel.
+
+# Deprecated: Managing Secrets and Passwords on Kubernetes and OpenShift
 
 If you installed Black Duck in Kubernetes/OpenShift using [Synopsys Operator](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator) (this is the recommended installation mechanism), then all secrets (and passwords) were created for you automatically. 
 
