@@ -4,7 +4,6 @@
 ## Kubernetes/OpenShift
 #### Configuration
 - [[Common Configuration Tasks]]
-- [[Secrets and Passwords]]
 - [[Exposing Black Duck Services]]
 - [[Black Duck Reporting Database]]
 - [[Scaling Black Duck]]
@@ -18,3 +17,4 @@
 - [[_Installation Quick Start]]
 - [[_Upgrade Instructions]]
 - [[_Common Configuration Tasks]]
+- [[_Secrets and Passwords]]
