@@ -10,7 +10,7 @@ Much of Black Duck configuration is done through the setting of environment vari
 
 1. Bring up the config map for editing with the command `kubectl edit blackduck <blackduck instance name>`
 1. Change the value of the appropriate environment variable(s)
-1. Save the changes to the config map (if using the "vi" editor, save with ":wq")
+1. Save the changes to the custom resource definition (if using the "vi" editor, save with ":wq")
 1. To restart the Black Duck instance, enter the following command:
 
 TBD
@@ -19,6 +19,7 @@ TBD
 
 The following use cases are covered:
 * [Web Server Hosts and Ports](#web-server-hosts-and-ports)
+* [Secrets and Passwords](#secrets-and-passwords)
 * [Proxies](#proxies)
 * [Authenticated Proxy Passwords](#authenticated-proxy-passwords)
 * [LDAP Trust Store Password](#ldap-trust-store-password)
@@ -33,6 +34,20 @@ The environment variables to change are:
 * HUB_WEBSERVER_PORT=8443
 
 Note: If the container port is modified, any health check URL references should also be modified using the updated container port value.
+
+#### Secrets and Passwords
+
+## Managing Secrets and Passwords on Kubernetes and OpenShift
+
+If you installed Black Duck in Kubernetes/OpenShift using [Synopsys Operator](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator) (this is the recommended installation mechanism), then all secrets (and passwords) were created for you automatically. 
+
+Note: Passwords are stored as secrets.
+
+To update a password for a Black Duck instance installed using Synopsys Operator, simply follow the instructions above to edit the custom resource definition (`kubectl edit blackduck <blackduck instance name>`) and modify the appropriate password accordingly. You will need to restart the Black Duck instance to have the change take effect.
+
+Note: Once the Black Duck instance is restarted, you can see all the secrets with the following standard Kubernetes command:
+
+`kubectl get secrets -n <black-duck-namespace>`
 
 #### Proxies
 
