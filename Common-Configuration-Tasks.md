@@ -1,14 +1,12 @@
-This page describes how to make common configuration changes to a Black Duck deployment on Kubernetes/OpenShift **after** Black Duck is already installed.
+This page describes how to make common configuration changes to a Black Duck deployment on Kubernetes/OpenShift **after** Black Duck is already installed. The instructions below generally relate to configuration changes that can be made via environment variables.
 
 Please note that if you are looking for help with setting certain parameters when installing a fresh instance of Black Duck, please see the [Black Duck Installation Parameters section](https://github.com/blackducksoftware/synopsys-operator/wiki/Black-Duck-Installation-Parameters) of the Synopsys Operator wiki.
-
-Note that the instructions below generally relate to configuration changes that can be made via environment variables.  For help with configuration that relates to secrets (e.g., changing passwords, using custom certificates), see the [[Secrets and Passwords]] page.
 
 ## General Configuration Procedure
 
 Much of Black Duck configuration is done through the setting of environment variables, which is stored in CRDs for Black Duck instances deployed with Synopsys Operator. To make a configuration change relating to an environment variable, the procedure generally is as follows:
 
-1. Bring up the config map for editing with the command `kubectl edit blackduck <blackduck instance name>`
+1. Bring up the Black Duck custom resource for editing with the command `kubectl edit blackduck <blackduck instance name>`
 1. Change the value of the appropriate environment variable(s)
 1. Save the changes to the custom resource definition (if using the "vi" editor, save with ":wq")
 1. To restart the Black Duck instance, enter the following command:
