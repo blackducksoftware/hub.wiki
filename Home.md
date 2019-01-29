@@ -7,3 +7,7 @@ Note: This wiki does *not* cover Black Duck installations on other platforms (e.
 ## Deploying and Managing Black Duck on Kubernetes and OpenShift
 
 See the sidebar on the right for assistance with a range of topics, including installation, configuration and diagnostics. Please note that unless otherwise specified, these wiki pages apply only to Kubernetes/OpenShift environments.
+
+## Getting Started
+
+To get started using Black Duck on Kubernetes / OpenShift, see the [[Installing Black Duck on Kubernetes]] wiki page.
