@@ -19,3 +19,4 @@
 - [[_Upgrade Instructions]]
 - [[_Common Configuration Tasks]]
 - [[_Secrets and Passwords]]
+- [[_Configuring Black Duck to Use an External Database]]
