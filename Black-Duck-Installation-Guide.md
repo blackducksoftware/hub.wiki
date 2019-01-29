@@ -5,7 +5,9 @@ This page describes how to install a **Black Duck** server instance (formerly ca
 ## Prerequisites
 
 #### Synopsys Operator
-If you do not already have Synopsys Operator installed, go to the [[Synopsys Operator Installation Guide]] and follow the instructions to install it, then proceed with the Black Duck installation steps.
+Black Duck requires a utility called [Synopsys Operator](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator) for installation. Synopsys Operator vastly simplifies Black Duck deployments on Kubernetes and OpenShift by eliminating the need to edit error-prone YML files.
+
+If you do not already have Synopsys Operator installed, go to the [Synopsys Operator Installation Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsys-Operator-Installation-Guide) and follow the instructions to install it, then proceed with the Black Duck installation steps.
 
 #### Cluster Requirements
 A Black Duck instance requires the following:
