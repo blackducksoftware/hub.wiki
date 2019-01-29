@@ -10,6 +10,7 @@
 - [[Scaling Black Duck]]
 - [[Configuring an Ingress Controller]]
 #### Troubleshooting
+- [[Debugging a Black Duck Deployment]]
 - [[Debugging Scan Failures]]
 - [[Performance Diagnostics and Tuning]]
 - [[Tainting Nodes to Fix Infrastructure Issues]]
