@@ -1,4 +1,4 @@
-## Home
+## Introduction
 - **[[Home]]**
 
 ## Installation
