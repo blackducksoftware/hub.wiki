@@ -10,4 +10,4 @@ See the sidebar on the right for assistance with a range of topics, including in
 
 ## Getting Started
 
-To get started using Black Duck on Kubernetes / OpenShift, see the [[Installing Black Duck on Kubernetes]] wiki page.
+To get started using Black Duck on Kubernetes / OpenShift, see the [[Black Duck Installation Guide]] wiki page.
