@@ -38,7 +38,7 @@ See the [[Viewing the Black Duck Web UI]] for instructions.
 
 #### Other Configuration Tasks
 
-For guidance on optional configuration tasks after the Black Duck installation is complete, go to the [Black Duck Docker Orchestration Wiki](https://github.com/blackducksoftware/hub/wiki) and see the topics under "Configuration" in the sidebar on the right. Pay special attention to the [Exposing Black Duck Services](https://github.com/blackducksoftware/hub/wiki/Exposing-Black-Duck-Services) page.
+For guidance on optional configuration tasks after the Black Duck installation is complete, see the topics under "Configuration" in the sidebar on the right. Pay special attention to the [[Exposing Black Duck Services]] page.
 
 #### Troubleshooting
 
