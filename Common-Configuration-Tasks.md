@@ -4,7 +4,7 @@ Please note that if you are looking for help with setting certain parameters whe
 
 ## General Configuration Procedure
 
-Much of Black Duck configuration is done through the setting of environment variables, which is stored in CRDs for Black Duck instances deployed with Synopsys Operator. To make a configuration change relating to an environment variable, the procedure generally is as follows:
+Much of Black Duck configuration is done through the setting of environment variables, which are stored in CRDs for Black Duck instances deployed with Synopsys Operator. To make a configuration change relating to an environment variable, the procedure generally is as follows:
 
 1. Bring up the Black Duck custom resource for editing with the command `kubectl edit blackduck <blackduck instance name>`
 1. Change the value of the appropriate environment variable(s)
