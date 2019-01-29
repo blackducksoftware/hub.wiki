@@ -1,6 +1,8 @@
 ## Introduction
 
-The following provides step-by-step instructions on how to configure Black Duck to use an external database service, using Amazon RDS "Aurora DB" as an example.  This can be used without loss of generality to migrate to any external Postgres.
+Before an external database can be used by Black Duck, it must be initialized. The recommended procedure can be found under "Configuring an external PostgreSQL instance" in the Black Duck Compose installation documentation, which can be found [here](https://github.com/blackducksoftware/hub/tree/master/docs/en_US).
+
+The text below provides an introductory example of how to configure Black Duck to use an external Amazon RDS "Aurora DB". The same general approach could be followed for any external Postgres.
 
 #### Create the DB instance 
 
