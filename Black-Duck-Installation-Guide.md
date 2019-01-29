@@ -50,7 +50,7 @@ Note: In highly-secured clusters, Synopsys Operator may not be able to initializ
 
 #### Deleting a Black Duck Server
 
-To delete a Black Duck server, you can either simply press the "Delete" button on the Synopsys Operator Console UI , or you can issue a `kubectl delete hubs, <hub name>` command from the command line.  See the [Synopsys Operator Usage Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Usage-Guide) for details).
+To delete a Black Duck server, you can either simply press the "Delete" button on the Synopsys Operator Console UI , or you can issue a `kubectl delete hubs, <hub name>` command from the command line. (See the [Synopsys Operator Usage Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Usage-Guide) for details.)
 
 #### Upgrading a Black Duck Server
 
