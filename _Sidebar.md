@@ -5,6 +5,7 @@
 #### Configuration
 - [[Common Configuration Tasks]]
 - [[Exposing Black Duck Services]]
+- [[Initializing an External Database]]
 - [[Black Duck Reporting Database]]
 - [[Scaling Black Duck]]
 - [[Configuring an Ingress Controller]]
