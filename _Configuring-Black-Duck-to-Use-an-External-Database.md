@@ -1,6 +1,12 @@
+**Important Note**: The procedure described on this page has been **deprecated**.
 
+This page describes how to configure Black Duck to use an external database in Kubernetes/OpenShift when Black Duck is *not* deployed with Synopsys Operator. 
 
+Do not use these instructions for Black Duck instances deployed with Synopsys Operator.
 
+The documentation below is provided only for historical purposes, and should not be followed unless instructed to by Synopsys support personnel.
+
+# Deprecated: Configuring Black Duck to Use an External Database
 
 ####  Configuring your Black Duck YAMLs to connect to the Aurora DB
 
