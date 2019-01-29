@@ -1,18 +1,9 @@
-## Black Duck Docker Orchestration Wiki
+## Black Duck for Kubernetes/OpenShift
 
-This wiki provides guidance with advanced topics relating to installing and maintaining Black Duck Docker containers. This wiki complements (but does not in any way replace) the orchestration files and documents contained in this repository. Currently, the majority of pages here relate to Kubernetes/OpenShift (as opposed to Docker Compose and Docker Swarm).
+This wiki provides guidance with installing and maintaining Black Duck on Kubernetes and OpenShift.
 
-## Where to Begin
+Note: This wiki does *not* cover Black Duck installations on other platforms (e.g., *Docker Compose* and *Docker Swarm*). For help deploying Black Duck on these platforms, it is highly recommended to start by reading the [top-level README file](https://github.com/blackducksoftware/hub) in this repository. From there, check out README files in the relevant `docker-compose` and `docker-swarm` subdirectories. After that, check out the installation documentation in the `docs` directory.
 
-This wiki discusses complex configuration scenarios, and, as such, is not the right place to start when first deploying Black Duck. 
+## Deploying and Managing Black Duck on Kubernetes and OpenShift
 
-When deploying Black Duck, it is highly recommended to start by reading the [top-level README file](https://github.com/blackducksoftware/hub) in this repository. From there, check out README files in the relevant `docker-compose`, `docker-swarm` and `kubernetes` subdirectories. After that, if installing with Docker Compose or Docker Swarm, check out the installation documentation in the `docs` directory. (See next section for Kubernetes/OpenShift recommendations.)
-
-## Kubernetes and OpenShift
-
-If you are installing Black Duck on Kubernetes or OpenShift, the recommended approach is to use [Synopsys Operator](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator). Synopsys Operator vastly simplifies Black Duck deployments on Kubernetes and OpenShift by eliminating the need to edit error-prone YML files.
-
-## Help with Highly Technical Deployment Tasks
-
-The sidebar on the right provides a list of technical tasks, for example, configuring load balancers, node ports, proxies, etc. These pages are especially useful when modifying a _pre-existing_ Black Duck instance. Please note that unless otherwise specified, these wiki pages apply only to Kubernetes/OpenShift environments.
-  
+See the sidebar on the right for assistance with a range of topics, including installation, configuration and diagnostics. Please note that unless otherwise specified, these wiki pages apply only to Kubernetes/OpenShift environments.
