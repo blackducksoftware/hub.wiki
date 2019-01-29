@@ -20,3 +20,4 @@
 - [[_Common Configuration Tasks]]
 - [[_Secrets and Passwords]]
 - [[_Configuring Black Duck to Use an External Database]]
+- [[_Configuring Persistent Storage]]
