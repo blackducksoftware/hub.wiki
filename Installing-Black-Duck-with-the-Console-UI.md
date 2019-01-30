@@ -1,27 +1,29 @@
 ## Introduction
 
-This page describes how to deploy an instance of the Black Duck server using the Synopsys Operator Console UI.
+This page describes how to deploy an instance of the Black Duck server using the Synopsys Operator console UI.
 
 ## Launching the Synopsys Operator Console UI
 
-The Synopsys Operator Console UI is a web-based UI that is integrated into the Synopsys Operator. To launch the Console UI in the browser of your choice, see the [Synopsys Operator Console UI](https://github.com/blackducksoftware/synopsys-operator/wiki/Usage-Guide#synopsys-operator-console-ui) wiki page.
+The Synopsys Operator console UI is a web-based UI that is integrated into the Synopsys Operator. To launch the console UI in the browser of your choice, see the [Synopsys Operator Console UI](https://github.com/blackducksoftware/synopsys-operator/wiki/Usage-Guide#synopsys-operator-console-ui) wiki page.
 
 ## Installing Black Duck
 
 Once you have the Console UI up and running, press the "**Black Duck Instances**" link, then press the "**Create**" button. A dialog will appear asking for Black Duck customizations.  
 
-To create the simplest Black Duck deployment, simply provide a Namespace name of your choice, then set:
-* "Backup Support" to "No"
-* "Clone DB" to "empty"
-* "Certificate Name" to "default"
+To create the simplest Black Duck deployment, do the following:
+* set "Namespace" to the name of your choice (this is mandatory)
+* provide a "License Key". Although this field is not mandatory, if you do not provide this now, the registration part of the Black Duck installation will fail.
+* set "Size" to "Small".
+* Uncheck "Liveness Proves", "Persistent Storage" and "External Database"
+* Set "Clone DB" to "none"
+* Set "Certificate Name" to "default"
 
 This will create a Black Duck installation with the following characteristics:
 
-* Black Duck version 2018.11.0
+* Black Duck version 2018.12.2
 * images pulled from Docker Hub
 * small deployment
-* no backups configured
-* no persistent volume claims, proxies, or certificates
+* no persistent volume claims, external datbases, proxies, or certificates
 * no pre-populated database
 * IPv6 support required
 
