@@ -14,6 +14,7 @@ Much of Black Duck configuration is done through the setting of environment vari
 kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desiredState":"Stopped"}}'
 kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desiredState":"Running"}}'
 ```
+Note: For best results, wait a few seconds between running the "Stopped" command and the "Running" command.
 
 ## Sample Configuration Tasks
 
