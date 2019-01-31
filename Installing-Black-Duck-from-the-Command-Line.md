@@ -15,7 +15,7 @@ Because the number of configurable parameters is large, a number of example conf
 
 ## Using Example Files
 
-In Synopsys Operator's `synopsys-operator-2019.01.0/examples` directory (see the [Synopsys Operator Installation Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsys-Operator-Installation-Guide) to install Operator if you haven't already), there are several files that can be used to quickly create Black Duck deployments. These files can be used for both production deployments and also demonstrations, evaluations, proof-of-concepts, and testing.
+In Synopsys Operator's `synopsys-operator-2019.1.0/examples` directory (see the [Synopsys Operator Installation Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsys-Operator-Installation-Guide) to install Operator if you haven't already), there are several files that can be used to quickly create Black Duck deployments. These files can be used for both production deployments and also demonstrations, evaluations, proof-of-concepts, and testing.
 
 Important note: In all of the json files, you must replace `<BLACKDUCK_LICENSE_KEY>` with your license key; otherwise, the registration portion of the installation procedure will fail.
 
