@@ -7,13 +7,14 @@ This page lists the parameters by task, and gives instructions for configuring t
 The following tasks are covered:
 * [Black Duck Namespace](#black-duck-namespace)
 * [Black Duck Size](#black-duck-size)
-* [Automated Database Backups](#automated-database-backups)
-* [Pre-populating a Cloned Database](#pre-populating-a-cloned-database)
-* [Persistent Volumes](#persistent-volumes)
+* [Persistent Storage](#persistent-storage)
+* [External Database](#external-database)
+* [Cloning a Database](#cloning-a-database)
 * [Certificates](#certificates)
 * [Changing Web Server Ports and Hosts](#changing-web-server-ports-and-hosts)
 * [Disabling IPv6](#disabling-ipv6)
 * [Enabling a Proxy](#enabling-a-proxy)
+* [Liveness Probes](#liveness-probes)
 * [Installing from a Different Registry](#installing-from-a-different-registry)
 * [Changing the Black Duck Version](#changing-the-black-duck-version)
 
@@ -37,65 +38,91 @@ You can specify how many resources in the cluster will be allocated to the Black
 The table below gives a general idea of how many CPU Cores and how much memory will be needed for a deployment of a given size:
 
 ```
-|Size    |CPU Cores |Memory |
-+--------+----------+-------+
-|Small   |8         |32G    |
-|Medium  |12        |64G    |
-|Large   |14        |144G   |
-|X-Large |20        |224G   |
+|Size    |CPU Cores |Memory |Num JobRunners |Num Scans |
++--------+----------+-------+---------------+----------+
+|Small   |8         |32G    |1              |1         |
+|Medium  |12        |64G    |4              |2         |
+|Large   |14        |144G   |6              |3         |
+|X-Large |20        |224G   |10             |5         |
 ```
 
 In the Console UI, the "Size" field can be set to "Small", "Medium", "Large", and "X-Large". The same values can be set in the sample JSON file in the "size" field. Pick the size that matches your cluster's resources.
 
-## Automated Database Backups
+## Persistent Storage
 
-You can configure Black Duck to periodically back up its database. Each new backup overwrites its predecessor.
+Synopsys Operator can create a persistent volume claim that will ensure that Black Duck's database persists even if its Postgres container is stopped and restarted. To enable use of persistent volumes by Black Duck, check the "Persistent Storage" checkbox in the Synopsys Operator Console UI. If editing the example JSON files, set "persistentStorage: true".
 
-If you are installing for a demo, proof-of-concept, or other non-production use, it is easiest to disable automated database backups. For production use, it is recommended to enable them.  (Note: Much more information on database configuration can be found on the [[DB Config: Introduction]] page.)
+Note: If Persistent Storage is not set, then Black Duck will use emptyDir for storage. emptyDir is not guaranteed to persist across container restarts. As such, emptyDir is fine for demonstrations, evaluations, proof-of-concepts, and ephemeral Black Duck deployments, but is not suitable for _production_ Black Duck usage.
 
-In the Console UI, set the "Backup Support" value to "Yes" or "No". The same values can be set in the sample JSON file in the JSON file in the "backupSupport" field.
-
-If you enable backups, then there are two other fields you must set:
-
-  #### "Backup Interval" / "backupInterval"
-  An integer value specifying how often the database is backed up, expressed in the units specified in next field.
-
-  #### "Backup Unit" / "backupUnit"
-  The unit of the Backup Interval.
-
-If you select "Yes", then note that you must specify the PVC Storage Class, Scan Type, PVC Claim Size, and NFS Server, described in the [Persistent Volumes](#persistent-volumes) section, below.
-
-## Pre-populating a Cloned Database
-
-If you have pre-existing Black Duck instances that are configured to periodically back up their databases, then you can select the latest DB backup of one of those Black Duck instances to pre-populate the new Black Duck instance you are creating.
-
-In the Console UI, the "Clone DB" drop-down provides a list of Black Duck instances that have periodic backups enabled. Select a Black Duck instance from this list to clone its database backup, or choose "empty" to start with a fresh database.  If using a JSON file from the command line, you must provide the Black Duck name in the "dbPrototype" field (or, specify "empty").
-
-Note: If you choose to clone a DB, then in the "NFS Server" field ("nfsServer" in the JSON) you must specify the IP address of the NFS Server that stores the backup. Cloning is supported from NFS servers only.
-
-## Persistent Volumes
-
-If you enable either DB Backups or DB Cloning, then you will need to provide information about persistent volumes. 
- The following values must be provided:
+If Persistent Storage is set to true, you must also provide the following values:
 
   #### "PVC Storage Class" / "pvcStorageClass"
-  This specifies the PVC storage class for the backup/clone. If you are using the Console UI, this field will be pre-populated with a list of storage classes configured in your cluster, and you can just select it.  If you are editing the JSON file, you will have to find the storage class name with the following command:
-   ```
-  kubectl get storageclass
-  ```
- 
+  If you have multiple classes (types) of persistent volumes defined in your cluster, you can specify the class of storage for the volume that is claimed by Black Duck. In the Synopsys Operator Console UI, the "PVC Storage Class" drop-down selector will be populated with the storage classes defined in your cluster, and you can simply select one. If using JSON files, the "pvcStorageClass" value must be set to the exact name of the storage class. To see the names of defined storage classes, use the command:
+
+```kubectl get storageclass```
+
   #### "Scan Type" / "scanType"
-  This field exists solely to help populate the PVC Claim Size (described below) in the Console UI.  If you are using the Console UI, then:
+  This field exists solely to help populate the PVC Claim Size (described above) in the Console UI.  If you are using the Console UI, then:
   * If you are using OpsSight to scan containers, then select "Images".  This will request a large database.
   * If you are scanning source code, then select "Artifacts".  This will request a smaller database.
-  * Select "Custom" if you intend to fill out the size manually, below.
+  * Select "Custom" if you intend to fill out the size manually, above.
   If you are editing the JSON file, you can ignore this field.
 
-  #### "PVC Claim Size" / "pvcClaimSize"
-  This field tells the cluster how much storage to request from the underlying persistent storage class. If you are using the Console UI, this field will be auto-populated for you.  If you are editing the JSON file, specify "20Gi" if you are scanning source files, and "1000Gi" if you are using OpsSight to scan images.
+  #### "Postgres Claim Size" / "size"
+  You must state how much storage will be requested by Black Duck's Postgres instance from the cluster's underlying persistent storage class. If you are using the Console UI, this field will be auto-populated for you based on the "Scan Type" (see above). If you are editing the JSON file, specify "150Gi" if you are scanning source files, and "1000Gi" if you are using OpsSight to scan images. Consult your authorized Synopsys support representative for guidance on database sizing. In the JSON file, create a stanza with the following form:
 
-  #### "NFS Server" / "nfsServer"
-  This is the IP address of the NFS server. Regardless of whether you are using the Console UI or editing the JSON file, you'll have to provide the IP address manually.
+```
+"pvc": [
+            {
+                "name": "blackduck-postgres",
+                "size": "150Gi"
+            }
+        ],
+```
+
+Please note that the name of the PVC **must** be "blackduck-postgres".
+
+(Note: Much more information on database configuration can be found on the [[Database Considerations]] page.)
+
+## External Database
+
+You can configure your Black Duck deployment to use an external database.
+
+Important note: Before you can use this option, you must properly configure the external database. For instructions, please reference the section entitled "Configuring an external PostgreSQL instance" in the Black Duck Compose installation documentation, which can be found [here](https://github.com/blackducksoftware/hub/tree/master/docs/en_US).
+
+Once you have properly configured the external database, you must supply the following parameters appropriately:
+
+  #### "External Database" / "externalPostgres"
+  If using the Console UI, check the "External Database" checkbox. If using a JSON file, ensure that you have an appropriate "externalPostgres" stanza (see the "hub_external_database.json" example file for an example).
+
+  #### "PostgreSQL Host" / "postgresHost"
+  This is the IP Address (or hostname) of the external database.
+
+  #### "PostgreSQL Port" / "postgresPort"
+  This is the port of the external database.
+
+  #### "PostgreSQL Admin User" / "postgresAdmin"
+  This is the admin user id of the external database. (This is usually "blackduck".)
+
+  #### "PostgreSQL User" / "postgresUser"
+  This is the user id of the external database that Black Duck uses to access the database. (This is usually "blackduck_user".)
+  
+  #### "Enable SSL" / "postgresSsl"
+  Check this checkbox (or set the JSON value to _true_) if the database connection uses SSL.
+
+  #### "PostgreSQL Admin Password" / "postgresAdminPassword"
+  Password for the admin user. This information is put in a Kubernetes secret.
+
+  #### "PostgreSQL User Password" / "postgresUserPassword"
+  Password for the regular DB user. This information is put in a Kubernetes secret.
+
+(Note: Much more information on external databases can be found on the [[Database Considerations]] page.)
+
+## Cloning a Database
+
+If you have a pre-existing Black Duck instance in your cluster that was deployed with Synopsys Operator, then you can clone that instance's database and use it to populate the new Black Duck instance.
+
+In the Console UI, the "Clone DB" drop-down provides a list of Black Duck instances. Select a Black Duck instance from this list to clone its database, or choose "None" to start with a fresh database.  If using a JSON file from the command line, you can provide the Black Duck name in the "dbPrototype" field (having no "dbPrototype" entry in the JSON file will cause a fresh database to be created).
 
 ## Certificates
 
@@ -113,7 +140,7 @@ If you would like to provide your own custom certificate, set the value to "manu
 
 ## Changing Web Server Ports and Hosts
 
-By default, the Black Duck's web server is publicly available on localhost port 443, and internal communication is through port 8443.  Keeping the defaults is recommended, but they can be changed via Environment Variables.
+By default, Black Duck's web server is publicly available on localhost port 443, and internal communication is through port 8443.  Keeping the defaults is recommended, but they can be changed via Environment Variables.
 
 If using the Console UI, then edit the "PUBLIC_HUB_WEBSERVER_HOST", "PUBLIC_HUB_WEBSERVER_PORT", and "HUB_WEBSERVER_PORT" to the values of your choice.
 
@@ -160,6 +187,12 @@ If editing a JSON file, make sure your "spec" stanza has text of the form:
       "HUB_PROXY_PORT:8080"
     ],
 ```
+
+## Liveness Probes
+
+You can configure Synopsys Operator to enable liveness probes, which are like a health check. If enabled, Kubernetes/OpenShift itself will be configured to verify that all Black Duck containers are running properly and will restart them if they fail. (By default, Kubernetes will detect when a container or pod has **exited** (and attempt to restart the container in that case), but these Liveness Probes actually detect whether the application running inside each container is healthy, and will restart it if not.)
+
+By default, Liveness Probes are disabled. To enable the Liveness Probes, either check the "Liveness Probes" checkbox in the Console UI, or if using a JSON file, set "livenessProbes" to "true".
 
 ## Installing from a Different Registry
 
