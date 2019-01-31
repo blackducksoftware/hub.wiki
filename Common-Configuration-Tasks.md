@@ -11,8 +11,8 @@ Much of Black Duck configuration is done through the setting of environment vari
 1. Save the changes to the custom resource definition (if using the "vi" editor, save with ":wq")
 1. To restart the Black Duck instance, enter the following command:
 ```
-kubectl patch blackduck <Your Black Duck instance name> --type merge -p '{"spec":{"desiredState":"Stopped"}}'
-kubectl patch blackduck <Your Black Duck instance name> --type merge -p '{"spec":{"desiredState":"Running"}}'
+kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desiredState":"Stopped"}}'
+kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desiredState":"Running"}}'
 ```
 
 ## Sample Configuration Tasks
