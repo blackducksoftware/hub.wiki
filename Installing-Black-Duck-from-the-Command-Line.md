@@ -4,7 +4,7 @@ This page describes how to leverage Synopsys Operator to install Black Duck from
 
 ## Summary
 
-As stated in the Synopsys Operator [[Usage Guide]], the general command to install Synopsys software with Synopsys Operator is:
+As stated in the Synopsys Operator [Usage Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Usage-Guide), the general command to install Synopsys software with Synopsys Operator is:
 ```
 kubectl create -f <config_file_name>
 ```
@@ -14,7 +14,7 @@ Because the number of configurable parameters is large, a number of example conf
 
 ## Using Example Files
 
-In Synopsys Operator's `synopsys-operator-2019.01.0/examples` directory (see the [[Synopsys Operator Installation Guide]] to install Operator if you haven't already), there are several files that can be used to quickly create Black Duck deployments. These files can be used for both production deployments and also demonstrations, evaluations, proof-of-concepts, and testing.
+In Synopsys Operator's `synopsys-operator-2019.01.0/examples` directory (see the [Synopsys Operator Installation Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsys-Operator-Installation-Guide) to install Operator if you haven't already), there are several files that can be used to quickly create Black Duck deployments. These files can be used for both production deployments and also demonstrations, evaluations, proof-of-concepts, and testing.
 
 #### hub_ephemeral.json
 
