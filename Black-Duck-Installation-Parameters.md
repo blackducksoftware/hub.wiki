@@ -5,6 +5,7 @@ When using Synopsys Operator to install a Black Duck instance, there are many pa
 This page lists the parameters by task, and gives instructions for configuring them from the *Console UI* and the *command line*.
 
 The following tasks are covered:
+* [Black Duck Registration Key](#black-duck-registration-key)
 * [Black Duck Namespace](#black-duck-namespace)
 * [Black Duck Size](#black-duck-size)
 * [Persistent Storage](#persistent-storage)
@@ -17,8 +18,14 @@ The following tasks are covered:
 * [Liveness Probes](#liveness-probes)
 * [Installing from a Different Registry](#installing-from-a-different-registry)
 * [Changing the Black Duck Version](#changing-the-black-duck-version)
+* [Black Duck Binary Analysis](#black-duck-binary-analysis)
+* [Other Black Duck Configuration](#other-black-duck-configuration)
 
 Note: There are some Black Duck configurations that can only be made manually (and not with Synopsys Operator). See [Other Black Duck Configuration](#other-black-duck-configuration) for details.
+
+## Black Duck Registration Key
+
+No matter whether you install Black Duck from the command line or with the console UI, you must provide a Black Duck license key; otherwise, the registration portion of the deployment will fail. In the console UI, provide the key in the "License Key" field. From the command line, provide the key in the "licenseKey" field.
 
 ## Black Duck Namespace
 
@@ -237,6 +244,43 @@ If editing a JSON file, make sure your "spec" stanza has text of the form:
 #### Changing the Image Tags
 
 If using the Console UI, modify each Container Image Tag value to match the version you wish to install. If editing a JSON file, edit the values appropriately  in the "imageRegistries" stanza.
+
+## Black Duck Binary Analysis
+
+To enable Black Duck Binary Analysis (BDBA), there are two steps:
+1. Ensure that the "USE_BINARY_UPLOADS" environment variable is set to "1"
+2. Ensure that you include the "appcheck-worker", "rabbitmq" and "blackduck-upload-cache" images tags.
+Instructions for each step is provided below.
+
+#### Setting the Environment Variable
+
+If using the Console UI, then ensure that the following line appears in the Environment Variables list:
+```
+"USE_BINARY_UPLOADS:1"
+```
+
+If editing a JSON file, make sure your "spec" stanza has text of the form:
+```
+    "environs": [
+      "USE_BINARY_UPLOADS:1"
+    ],
+```
+
+#### Installing the images
+
+If using the Console UI, ensure that you specify the following Container Images Tags:
+```
+docker.io/blackducksoftware/appcheck-worker:1.0.1
+docker.io/blackducksoftware/rabbitmq:1.0.0
+docker.io/blackducksoftware/blackduck-upload-cache:1.0.3
+```
+
+If editing a JSON file, make sure your "spec" stanza has text of the form:
+    "imageRegistries": [
+      "docker.io/blackducksoftware/appcheck-worker:1.0.1",
+      "docker.io/blackducksoftware/rabbitmq:1.0.0",
+      "docker.io/blackducksoftware/blackduck-upload-cache:1.0.3"
+    ],
 
 ## Other Black Duck Configuration
 
