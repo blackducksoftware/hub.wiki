@@ -18,6 +18,10 @@ A Black Duck instance requires the following:
 
 For a full list of Black Duck requirements (supported cluster types and versions, Docker versions, etc.), see the official Black Duck installation documentation [here](https://github.com/blackducksoftware/hub/tree/master/docs/en_US).
 
+## Before You Begin
+
+Before you start the Black Duck installation, it is recommended you give some thought to the management of Black Duck's database. Check out the [[Database Considerations]] section for guidance.
+
 ## Installation Procedure
 
 There are two ways to install Black Duck using Synopsys Operator:
