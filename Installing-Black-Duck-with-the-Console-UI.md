@@ -15,8 +15,8 @@ To create the simplest Black Duck deployment, do the following:
 * provide a "License Key". Although this field is not mandatory, if you do not provide this now, the registration part of the Black Duck installation will fail.
 * set "Size" to "Small".
 * Uncheck "Liveness Proves", "Persistent Storage" and "External Database"
-* Set "Clone DB" to "none"
-* Set "Certificate Name" to "default"
+* set "Clone DB" to "none"
+* set "Certificate Name" to "default"
 
 This will create a Black Duck installation with the following characteristics:
 
