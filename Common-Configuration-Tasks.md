@@ -76,15 +76,6 @@ There are two alternative approaches:
 
 Again, using secrets is the recommended approach.
 
-#### LDAP Trust Store Password
-
-There are two methods for specifying an LDAP trust store password:
-
-1. Specify an environment variable called `LDAP_TRUST_STORE_PASSWORD` that contains the password.
-1. Mount a directory that contains a file called 'LDAP_TRUST_STORE_PASSWORD_FILE' to /run/secrets.
-
-This configuration is needed only when adding a custom Black Duck web application trust store.
-
 ## Environment Variable Visualization
 
 #### Loadbalancer and Proxy settings
