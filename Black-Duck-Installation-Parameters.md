@@ -276,11 +276,13 @@ docker.io/blackducksoftware/blackduck-upload-cache:1.0.3
 ```
 
 If editing a JSON file, make sure your "spec" stanza has text of the form:
+```
     "imageRegistries": [
       "docker.io/blackducksoftware/appcheck-worker:1.0.1",
       "docker.io/blackducksoftware/rabbitmq:1.0.0",
       "docker.io/blackducksoftware/blackduck-upload-cache:1.0.3"
     ],
+```
 
 ## Other Black Duck Configuration
 
