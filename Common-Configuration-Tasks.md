@@ -23,7 +23,6 @@ The following use cases are covered:
 * [Secrets and Passwords](#secrets-and-passwords)
 * [Proxies](#proxies)
 * [Authenticated Proxy Passwords](#authenticated-proxy-passwords)
-* [LDAP Trust Store Password](#ldap-trust-store-password)
 
 #### Web Server Hosts and Ports
 
