@@ -52,15 +52,22 @@ Note: In highly-secured clusters, Synopsys Operator may not be able to initializ
 
 ## Deleting and Upgrading Black Duck Servers
 
-#### Deleting a Black Duck Server
+#### Deleting a Black Duck Instance
 
 To delete a Black Duck server, you can either simply press the "Delete" button on the Synopsys Operator Console UI , or you can issue a `kubectl delete blackduck <Black Duck instance name>` command from the command line. (See the [Synopsys Operator Usage Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Usage-Guide) for details.)
 
-#### Upgrading a Black Duck Server
+#### Upgrading a Black Duck Instance
 
-To upgrade a Black Duck Server there are three steps:
-1) Ensure that the Black Duck Server has database backups enabled
-2) Delete the Black Duck Server
-3) Create a new Black Duck Server with the same name as the old server
+There are two steps to upgrading an instance of Black Duck:
+1. Using the instructions in the "Changing the Black Duck Version" section of the [[Black Duck Installation Parameters]] page, specify the desired new version value of each container in the solution.
+1. Restart Black Duck using the commands given in the "General Configuration Procedure" section of the [[Black Duck Installation Parameters]] page.
 
-By giving the new server the same name as the old one, the Synopsys Operator will ensure that the database from the old server is imported into the new server.
+In other words, first edit the version values by running:
+```
+kubectl edit blackduck <black duck instance name>
+```
+Then restart the Black Duck instance using the commands:
+```
+kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desiredState":"Stopped"}}'
+kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desiredState":"Running"}}'
+```
