@@ -31,7 +31,7 @@ You can configure your Black Duck deployment to use an external database. The tr
 
 Heavy database loads (for example, OpsSight installations) can be hard to manage with a containerized database.  As load increases over time, there are a lot of database parameters that are tricky to manage and monitor from inside a container. Although containers themselves are easily tuned in the same way that any Postgres instance is managed, many users wanting maximum performance prefer to use RDS, Cloud SQL, or an internal VM administered by their IT department for Black Duck's Postgres database. It is also easier to manage database backups for externally managed databases.
 
-Before you can use this option, you must properly initialize the external database. For instructions, please reference the [Initializing an External Database]](https://github.com/blackducksoftware/hub/wiki/Initializing-an-External-Database) wiki page.
+Before you can use this option, you must properly initialize the external database. For instructions, please reference the [[Initializing an External Database]] wiki page.
 
 Once the external database is established, you can configure Black Duck to use it as described in the "External Database" section of the [[Black Duck Installation Parameters]] page.
 
