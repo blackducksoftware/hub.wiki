@@ -41,8 +41,9 @@ You can specify how many resources in the cluster will be allocated to the Black
 * Number of CPU cores
 * Amount of Memory
 * The number of replicas of certain Black Duck containers (JobRunner, Black Duck Scan, etc.)
+* The maximum number of concurrent scans
 
-The table below gives a general idea of how many CPU Cores and how much memory will be needed for a deployment of a given size:
+The table below specifies what is allocated for a Black Duck deployment of a given size:
 
 ```
 |Size    |CPU Cores |Memory |Num JobRunners |Num Scans |
