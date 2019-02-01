@@ -1,16 +1,16 @@
 ## Introduction
 
-Synopsys provides the **Synopsys Operator** to simplify the deployment of Black Duck software in Kubernetes and OpenShift clusters.  In addition to deploying software, the Synopsys Operator also monitors and maintains the state of the software it deploys.
+Synopsys provides **Synopsys Operator** to simplify the deployment of Black Duck software in Kubernetes and OpenShift clusters.  In addition to deploying software, the Synopsys Operator also monitors and maintains the state of the software it deploys.
 
 Despite these benefits of Synopsys Operator, there are some circumstances in which you might want to install Black Duck in Kubernetes/OpenShift **without** Synopsys Operator.  These circumstances include:
-* Needing to configure options not supported by Synopsys Operator, like Persistent Storage for Postgres, or using an external database
+* Needing to configure options not supported by Synopsys Operator
 * Not wanting Synopsys Operator monitoring and maintaining state
 
 In these cases, there is a process you can follow to install Black Duck manually. This page describes that process.
 
 ## Summary
 
-The procedure to install Black Duck manually is to install Synopsys Operator in a _temporary_ local environment (for example, minikube or minishift), deploy a Black Duck instance in that environment, extract configuration information from the Black Duck deployment, then use this configuration information to bootstrap software installations in your production cluster.
+The procedure to install Black Duck manually is to install Synopsys Operator in a _temporary_ local environment (for example, minikube or minishift), deploy a Black Duck instance in that environment, extract configuration information from the Black Duck deployment, then use this configuration information to bootstrap a Black Duck installation in your production cluster.
 
 ## Procedure
 
@@ -20,7 +20,7 @@ The first step is installing a local copy of minishift or minikube.  On a macOS 
 
 2) Run Synopsys Operator on it.
 
-Follow the [[Synopsys Operator Installation Guide]] to install Operator, and then install a Black Duck instance using the [[Black Duck Installation Guide]].  Make sure your cluster has at least enough memory to provision postgres, and then wait for at least 2 pods to show up, some may be in a state of `Pending`.
+Follow the [Synopsys Operator Installation Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsys-Operator-Installation-Guide) to install Operator, and then install a Black Duck instance using the [[Black Duck Installation Guide]].  Make sure your cluster has at least enough memory to provision postgres, and then wait for at least 2 pods to show up, some may be in a state of `Pending`.
 
 3) Export your YAML artifacts.
 
@@ -31,11 +31,7 @@ In your sandbox environment, collect your configuration information with the fol
 
 If you want your Black Duck instance to have a configuration different from the configuration you created in the sandbox environment, then you must edit your YAML configuration files accordingly before you import them.
 
-The primary use case here is to create a Black Duck configuration that is not currently supported by the Synopsys Operator. The most likely scenarios here are:
-* Using an External Database
-* Configuring Persistent Storage for Postgres
-
-For help with the former, see [[DB Config: External Databases]].  For the latter, see [[DB Config: Persistent Storage]].
+The primary use case here is to create a Black Duck configuration that is not currently supported by the Synopsys Operator.  That said, this should not occur for most users, as most Black Duck configurations are possible using Synopsys Operator.
 
 5) Import this configuration into your production cluster.
 
