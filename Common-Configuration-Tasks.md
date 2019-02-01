@@ -37,7 +37,7 @@ Note: If the container port is modified, any health check URL references should 
 
 #### Secrets and Passwords
 
-## Managing Secrets and Passwords on Kubernetes and OpenShift
+_Managing Secrets and Passwords on Kubernetes and OpenShift_
 
 If you installed Black Duck in Kubernetes/OpenShift using [Synopsys Operator](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator) (this is the recommended installation mechanism), then all secrets (and passwords) were created for you automatically. 
 
@@ -76,8 +76,6 @@ There are two alternative approaches:
 Again, using secrets is the recommended approach.
 
 ## Environment Variable Visualization
-
-#### Loadbalancer and Proxy settings
 
 A diagram of a typical set of environment variables that would be exported for containers is shown, below:
 
