@@ -68,6 +68,8 @@ This secret references a db_user secret that would be created beforehand, for ex
 kubectl create secret generic db_user --from-file=./username.txt --from-file=./password.txt
 ```
 
+Note: Alternatively, you can specify an environment variable called `RUN_SECRETS_DIR` that references a directory (e.g., `/run/secrets`) that contains a file HUB_PROXY_PASSWORD_FILE.  Put the password in that file.
+
 #### Web Server Custom Certificate and Key
 
 If you want to import a custom cert into your Black Duck web server, then can use the procedure below to modify the webserver (nginx) certificate and key. This allows the use of custom web server certificate-key pairs for establishing SSL connections to your Black Duck web server.
