@@ -66,14 +66,7 @@ These variables are essential for data centers that are air-gapped or otherwise 
 
 #### Authenticated Proxy Passwords
 
-If you use an external proxy (see section above) that requires authentication, you will need to store the proxy password. The ideal way to store the password is to create a Kubernetes secret called HUB_PROXY_PASSWORD. The procedure for this is given in [[Secrets and Passwords]] under "Authenticated Proxy Passwords."
-
-There are two alternative approaches:
-
-1. Specify an environment variable called `HUB_PROXY_PASSWORD` that contains the proxy password.
-1. Specify an environment variable called `RUN_SECRETS_DIR` that references a directory (e.g., `/run/secrets`) that contains a file HUB_PROXY_PASSWORD_FILE.  Put the password in that file.
-
-Again, using secrets is the recommended approach.
+If you use an external proxy (see section above) that requires authentication, you will need to store the proxy password. The ideal way to store the password is to create a Kubernetes secret called HUB_PROXY_PASSWORD. The procedure for this is given in [Secrets and Passwords](#secrets-and-passwords), above.
 
 ## Environment Variable Visualization
 
