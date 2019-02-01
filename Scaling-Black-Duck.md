@@ -4,7 +4,7 @@ There are two (and only two) Black Duck services that can be replicated/scaled t
 * Job Runner
 * Hub Scan
 
-If you install Black Duck using [Synopsys Operator](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator) (this is the recommended method), then the maximum number of Job Runners and Hub Scans will be automatically set for you (based on the Black Duck "[size](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34242663/Black+Duck+Installation+Parameters)" parameter you specified during the install.
+If you install Black Duck using [Synopsys Operator](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator) (this is the recommended method), then the maximum number of Job Runners and Hub Scans will be automatically set for you (based on the Black Duck "size" parameter (see [[Black Duck Installation Parameters]]) you specified during the install.
 
 If you'd like to change the maximum number of services *after* you have installed Black Duck, you can either use `kubectl scale` or `kubectl edit`.
 
