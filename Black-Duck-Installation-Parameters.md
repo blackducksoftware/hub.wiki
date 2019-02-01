@@ -8,7 +8,7 @@ The following tasks are covered:
 * [Black Duck Registration Key](#black-duck-registration-key)
 * [Black Duck Namespace](#black-duck-namespace)
 * [Black Duck Size](#black-duck-size)
-* [Black Duck Type} (#black-duck-type)
+* [Black Duck Type](#black-duck-type)
 * [Persistent Storage](#persistent-storage)
 * [External Database](#external-database)
 * [Cloning a Database](#cloning-a-database)
