@@ -8,6 +8,7 @@ The following tasks are covered:
 * [Black Duck Registration Key](#black-duck-registration-key)
 * [Black Duck Namespace](#black-duck-namespace)
 * [Black Duck Size](#black-duck-size)
+* [Black Duck Type} (#black-duck-type)
 * [Persistent Storage](#persistent-storage)
 * [External Database](#external-database)
 * [Cloning a Database](#cloning-a-database)
@@ -55,6 +56,17 @@ The table below specifies what is allocated for a Black Duck deployment of a giv
 ```
 
 In the Console UI, the "Size" field can be set to "Small", "Medium", "Large", and "X-Large". The same values can be set in the sample JSON file in the "size" field. Pick the size that matches your cluster's resources.
+
+## Black Duck Type
+
+This field is used for the OpsSight Connector only. This field should remain blank if you do not use the OpsSight Connector.
+
+This field is used to indicate whether you want this Black Duck instance to be send scan data by the OpsSight Connector.  By default, the OpsSight Connector will send scan data to all Black Duck instances that:
+1. exist in the cluster
+1. were installed using Synopsys Operator
+1. have a "type" value that exactly matches that of the OpsSight Connector
+
+If you would like this Black Duck instance to receive OpsSight Connector scan data, ensure that this "type" value matches the value that was set when the OpsSight Connector is installed.  (The default value for the OpsSight Connector is "worker".)
 
 ## Persistent Storage
 
