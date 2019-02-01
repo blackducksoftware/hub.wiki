@@ -16,7 +16,9 @@ kubectl scale --replicas=2 rc/hub-scan
 ```
 
 To use `kubectl edit`, use a command of the form:
+```
 kubectl edit rc jobrunner
 kubectl edit rc hub-scan
+```
 
 The `kubectl edit` commands above will launch an editor (vi by default) to edit the configurations (expressed in YAML by default). In this case, you'll need to edit the "replicas" value and save the configuration.
