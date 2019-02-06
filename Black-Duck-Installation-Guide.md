@@ -16,8 +16,6 @@ A Black Duck instance requires the following:
 * The ability to expose Black Duck services so that they can be reached from outside your cluster
 * The ability to connect to the Black Duck KB (Knowledge Base) and registration servers (this may require an external internet proxy for air-gapped data centers)
 
-For a full list of Black Duck requirements (supported cluster types and versions, Docker versions, etc.), see the official Black Duck installation documentation [here](https://github.com/blackducksoftware/hub/tree/master/docs/en_US).
-
 ## Before You Begin
 
 Before you start the Black Duck installation, it is recommended you give some thought to the management of Black Duck's database. Check out the [[Database Considerations]] section for guidance.
