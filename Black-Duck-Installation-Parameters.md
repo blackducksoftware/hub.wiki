@@ -161,7 +161,7 @@ If you would like to provide your own custom certificate, set the value to "manu
 
 ## Custom Certificate Authority for Client Authentication
 
-Each Black Duck instance provides an API that can be accessed by a client via a TLS connection. Each client must authenticate with the Black Duck instance, and one supported form of authentication is certificate auth. When the client passes the certificate to the server during the TLS handshake, the server must verify that the client certificate itself was signed by a trusted authority.  You can provide a certificate for the trusted authority so the server will trust your clients.  To provide a custom certificate-authority certificate, provide the certificate details under the "Auth Custom CA" field in the console UI, or the "authCustomCa" field in a JSON file. The value should be base64 encoded, for example:
+Each Black Duck instance provides an API that can be accessed by a client via a TLS connection. Each client must authenticate with the Black Duck instance, and one supported form of authentication is certificate auth. When the client passes the certificate to the server during the TLS handshake, the server must verify that the client certificate itself was signed by a trusted authority.  You can provide a certificate for the trusted authority so the server will trust your clients.  To provide a custom certificate-authority certificate, provide the certificate details under the "Custom CA for certificate authentication" field in the console UI, or the "authCustomCa" field in a JSON file. The value should be base64 encoded, for example:
 
 ```
 authCustomCa: |
