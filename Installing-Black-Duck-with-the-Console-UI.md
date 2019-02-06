@@ -23,7 +23,7 @@ This will create a Black Duck installation with the following characteristics:
 * Black Duck version 2018.12.2
 * images pulled from Docker Hub
 * small deployment
-* no persistent volume claims, external datbases, proxies, or certificates
+* no persistent volume claims, external datbases, proxies, certificates or certificate authorities
 * no pre-populated database
 * IPv6 support required
 
