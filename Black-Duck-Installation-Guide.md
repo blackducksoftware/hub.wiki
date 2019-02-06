@@ -30,6 +30,8 @@ Using the Console UI is easiest, and is the recommended approach. To learn how t
 
 If you'd prefer to create a config file and invoke kubectl/oc from the command line, see [[Installing Black Duck from the Command Line]].
 
+Note: If you wish to upgrade or delete an existing Black Duck server, see the [[Upgrading and Deleting Black Duck Servers]] page.
+
 ## Post-installation Steps
 
 Once the Black Duck installation process is complete (it may take several minutes), you can then launch the Black Duck Web UI and make other configuration changes as necessary.
