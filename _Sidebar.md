@@ -5,6 +5,7 @@
 - [[Black Duck Installation Guide]]
 - [[Installing Black Duck with the Console UI]]
 - [[Installing Black Duck from the Command Line]]
+- [[Upgrading and Deleting Black Duck Servers]]
 - [[Black Duck Installation Parameters]]
 - [[Database Considerations]]
 - [[Pushing Black Duck Images to a Secure Registry]]
