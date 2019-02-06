@@ -25,7 +25,9 @@ Follow the [Synopsys Operator Installation Guide](https://github.com/blackduckso
 3) Export your YAML artifacts.
 
 In your sandbox environment, collect your configuration information with the following command:
-`kubectl get deployments,secrets,configmap -o yaml -n jason-test --export=true > createme.yaml` 
+```
+kubectl get deployments,secrets,configmap -o yaml -n my-namespace --export=true > createme.yaml
+``` 
 
 4) Modify the YAML files if necessary.
 
