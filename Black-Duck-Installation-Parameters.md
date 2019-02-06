@@ -12,7 +12,8 @@ The following tasks are covered:
 * [Persistent Storage](#persistent-storage)
 * [External Database](#external-database)
 * [Cloning a Database](#cloning-a-database)
-* [Certificates](#certificates)
+* [Web Server Certificates](#certificates)
+* [Custom Certificate Authority for Client Authentication](#custom-certificate-authority-for-client-authentication)
 * [Changing Web Server Ports and Hosts](#changing-web-server-ports-and-hosts)
 * [Disabling IPv6](#disabling-ipv6)
 * [Enabling a Proxy](#enabling-a-proxy)
@@ -144,9 +145,9 @@ If you have a pre-existing Black Duck instance in your cluster that was deployed
 
 In the Console UI, the "Clone DB" drop-down provides a list of Black Duck instances. Select a Black Duck instance from this list to clone its database, or choose "None" to start with a fresh database.  If using a JSON file from the command line, you can provide the Black Duck name in the "dbPrototype" field (having no "dbPrototype" entry in the JSON file will cause a fresh database to be created).
 
-## Certificates
+## Web Server Certificates
 
-Each Black Duck instance responds to HTTPS requests, and therefore, needs a certificate for authentication. You can either have Synopsys Operator create a self-signed certificate for you, or, you can provide a certificate of your own. In either case, the certificate will be made available to the Black Duck server via a Kubernetes secret.
+Each Black Duck web UI responds to HTTPS requests, and therefore, needs a certificate for authentication. You can either have Synopsys Operator create a self-signed certificate for you, or, you can provide a certificate of your own. In either case, the certificate will be made available to the Black Duck server via a Kubernetes secret.
 
 To choose a self-signed cert, choose "default" in the "Certificate Name" field of the Console UI. In the JSON file, set the "certificateName" field to "default".
 
@@ -157,6 +158,21 @@ If you would like to provide your own custom certificate, set the value to "manu
 
   #### Certificate Key
   In this field, place all base64-encoded private key of your custom cert.  (Get this from your PEM file. You can include the "----- Begin" and "----- End" comments.) If using the JSON file, you may wish to delete the JSON file after deploying Black Duck to avoid compromising the private key.
+
+## Custom Certificate Authority for Client Authentication
+
+Each Black Duck instance provides an API that can be accessed by a client via a TLS connection. Each client must authenticate with the Black Duck instance, and one supported form of authentication is certificate auth. When the client passes the certificate to the server during the TLS handshake, the server must verify that the client certificate itself was signed by a trusted authority.  You can provide a certificate for the trusted authority so the server will trust your clients.  To provide a custom certificate-authority certificate, provide the certificate details under the "Auth Custom CA" field in the console UI, or the "authCustomCa" field in a JSON file. The value should be base64 encoded, for example:
+
+```
+authCustomCa: |
+    -----BEGIN CERTIFICATE-----
+    MIIE1DCCArwCCQCuw9TgaoBKVDANBgkqhkiG9w0BAQsFADAsMQswCQYDVQQGEwJV
+    UzELMAkGA1UECgwCYmQxEDAOBgNVBAMMB1JPT1QgQ0EwHhcNMTkwMjA2MDAzMjM3
+    ...
+    o1UGNrGgU1rK8K+/2htOH9JhlPFWHQkk+wvGL6fFI7p+6TGes0KILN4WioOEKY0t
+    0V1Zr8bejDW49cu1Awy443SrauhFLOInubZLA8S9ZvwTVIvpmTDjdQ==
+    -----END CERTIFICATE-----
+```
 
 ## Changing Web Server Ports and Hosts
 
