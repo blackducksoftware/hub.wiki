@@ -12,7 +12,7 @@ The following tasks are covered:
 * [Persistent Storage](#persistent-storage)
 * [External Database](#external-database)
 * [Cloning a Database](#cloning-a-database)
-* [Web Server Certificates](#certificates)
+* [Web Server Certificates](#web-server-certificates)
 * [Custom Certificate Authority for Client Authentication](#custom-certificate-authority-for-client-authentication)
 * [Changing Web Server Ports and Hosts](#changing-web-server-ports-and-hosts)
 * [Disabling IPv6](#disabling-ipv6)
@@ -173,6 +173,8 @@ authCustomCa: |
     0V1Zr8bejDW49cu1Awy443SrauhFLOInubZLA8S9ZvwTVIvpmTDjdQ==
     -----END CERTIFICATE-----
 ```
+
+Note: The CN field of the client certificate must match an existing user name.
 
 ## Changing Web Server Ports and Hosts
 
