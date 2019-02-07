@@ -4,7 +4,7 @@ Please note that if you are looking for help with setting certain parameters whe
 
 ## General Configuration Procedure
 
-Much of Black Duck configuration is done through the setting of environment variables, which are stored in CRDs for Black Duck instances deployed with Synopsys Operator. To make a configuration change relating to an environment variable, the procedure generally is as follows:
+Much of Black Duck configuration is done through the setting of environment variables, which are stored in CRDs for Black Duck instances on Kubernetes/OpenShift deployed with Synopsys Operator. To make a configuration change relating to an environment variable in this situation, the procedure generally is as follows:
 
 1. Bring up the Black Duck custom resource for editing with the command `kubectl edit blackduck <blackduck instance name>`
 1. Change the value of the appropriate environment variable(s)
@@ -15,6 +15,8 @@ kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desir
 kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desiredState":"Running"}}'
 ```
 Note: For best results, wait a few seconds between running the "Stopped" command and the "Running" command.
+
+Note: If you wish to modify the configuration of a Kubernetes/OpenShift Black Duck instance that was *not* installed with Synopsys Operator, you must edit the config maps directly (rather than through the CRD). For instructions on this procedure, see the [[_Common Configuration Tasks]] page.
 
 ## Sample Configuration Tasks
 
