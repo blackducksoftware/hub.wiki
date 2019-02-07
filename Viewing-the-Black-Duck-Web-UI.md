@@ -19,7 +19,7 @@ The Web UI's address will appear in the returned list in the **HOST/PORT** field
 
 If you have a load balancer configured in the cluster, then you can run the following command:
 ```
-kubectl get service -n <BLACK DUCK NAMESPACE> | grep webserver
+kubectl get service webserver-lb -n <BLACK DUCK NAMESPACE>
 ```
 This will give the external IP address of the Black Duck Web Server UI.
 
