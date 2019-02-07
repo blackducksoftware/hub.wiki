@@ -4,7 +4,7 @@ The following describes how to Upgrade and Delete Black Duck instances.
 
 ## Upgrading a Black Duck Instance
 
-#### Upgrading from a Black Duck instances that was deployed using Synopsys Operator
+#### Upgrading from a Black Duck instance that was deployed using Synopsys Operator
 
 There are two steps to upgrading an instance of Black Duck that was deployed using Synopsys Operator:
 1. Using the instructions in the "Changing the Black Duck Version" section of the [[Black Duck Installation Parameters]] page, specify the desired new version value of each container in the solution.
@@ -19,7 +19,7 @@ Then restart the Black Duck instance using the commands:
 kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desiredState":"Stopped"}}'
 kubectl patch blackduck <Your BD instance name> --type merge -p '{"spec":{"desiredState":"Running"}}'
 ```
-#### Upgrading from a Black Duck instances that was deployed using Synopsys Operator
+#### Upgrading from a Black Duck instance that was *not* deployed using Synopsys Operator
 
 If you have an instance of Black Duck in Kubernetes/OpenShift that was *not* deployed with Synopsys Operator, then this instance will not have its configuration stored in a Kubernetes custom resource definition.  As a result, you cannot the `kubectl edit blackduck` command (above) to edit this Black Duck instance's configuration.
 
