@@ -22,7 +22,7 @@ kubectl expose --namespace=default deployment webserver --type=LoadBalancer --po
 
 The above command will create a Network Load Balancer that provides a single IP address that forward all traffic to the Black Duck service. Load Balancers will work in a large cloud (like GKE) or certain AWS clusters.
 
-#### Nodeports
+#### NodePorts
 
 You can also expose Black Duck services with a NodePort.  NodePorts open up a particular port on all the nodes in your cluster. NodePorts are a reasonable option for small clusters.  If you use this option, make sure to export `HUB_WEBSERVER_HOST` and `HUB_WEBSERVER_PORT` as needed.
 
