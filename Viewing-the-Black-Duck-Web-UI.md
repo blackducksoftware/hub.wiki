@@ -23,7 +23,7 @@ kubectl get service webserver-lb -n <BLACK DUCK NAMESPACE>
 ```
 This will give the external IP address of the Black Duck Web Server UI.
 
-If you don't have a load balancer configured in the cluster, then you must expose it through a Port Forward.  To do this, first, get the webserver's pod name using the following command:
+If you don't have a load balancer configured in the cluster, then you must expose the Black Duck web service through a Port Forward.  To do this, first, get the webserver's pod name using the following command:
 ```
 kubectl get pods -n <BLACK DUCK NAMESPACE>
 ```
