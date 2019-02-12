@@ -21,7 +21,7 @@ cd download/blackduck
 ./blackduck-images.sh --push -r <DOCKER_REGISTRY> -p <DOCKER_PROJECT> -u <DOCKER_USER>
 ```
 
-Note: If you run the `blackduck-images.sh` command with the "--no-push" option, then the Black Duck images will simply be downloaded as a tar file (rather than being pushed to a secure registry), and will be found in this directory:
+Note: If you run the `blackduck-images.sh` command with the "--no-push" option, then the Black Duck images will simply be downloaded as a tar file (rather than being pushed to a secure registry), and will be placed in this directory:
 ```
 download/blackduck/blackduck-images
 ```
