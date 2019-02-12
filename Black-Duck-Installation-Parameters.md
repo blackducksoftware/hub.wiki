@@ -83,7 +83,7 @@ If Persistent Storage is set to true, you must also provide the following values
 ```kubectl get storageclass```
 
   #### "Scan Type" / "scanType"
-  This field exists solely to help populate the PVC Claim Size (described above) in the Console UI.  If you are using the Console UI, then:
+  This field exists solely to help populate the Postgres Claim Size (described below) in the Console UI.  If you are using the Console UI, then:
   * If you are using OpsSight to scan containers, then select "Images".  This will request a large database.
   * If you are scanning source code, then select "Artifacts".  This will request a smaller database.
   * Select "Custom" if you intend to fill out the size manually, above.
