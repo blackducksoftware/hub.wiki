@@ -23,7 +23,7 @@ _Load Balancer_
 
 The preferred mechanism is to use the load balancer.  You should be able to use the load-balancer approach if you are deploying in:
 * a public cloud
-* a private cloud managed with OpenStack
+* a private cloud managed with a system like OpenStack
 
 Consult your cluster administrator to determine whether you are able to leverage a load balancer.  (Environments like MiniKube do not support load balancers.)
 
@@ -36,7 +36,7 @@ _Node Port_
 
 If you cannot use a load balancer, you can leverage the node port to view the Black Duck web server outside the cluster.
 
-A Node Port is a port opened on all nodes in your cluster; the node port for the Black Duck web server redirects all traffic to any node at that port to the web server.  Because the port is opened on all nodes, the URL for the web server is simply:
+A Node Port is a port opened on all nodes in your cluster; the node port for the Black Duck web server redirects to the web server all traffic sent to any node at that port.  Because the port is opened on all nodes, the URL for the web server is simply:
 
 ```
 https://<IP address of any node in your cluster>:<nodeport>
