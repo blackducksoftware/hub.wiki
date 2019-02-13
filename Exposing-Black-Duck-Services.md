@@ -54,14 +54,23 @@ Given that Synopsys Operator sets up both Load Balancers and Node Ports, you sho
 
 In these limited cases, follow these instructions to set up a port forward.  (The example below shows how to expose your Black Duck web service using a port forward.)
 
-First, get the webserver's pod name using the following command:
+_Example 1:_
+
+Run the following command to forward to the webserver service:
+```
+kubectl -n <BLACK DUCK NAMESPACE> port-forward svc/webserver 443:443
+```
+
+_Example 2:_
+
+To forward to the webserver's pod, first, get the webserver's pod name using the following command:
 ```
 kubectl get pods -n <BLACK DUCK NAMESPACE>
 ```
 
 Once you have the pod name, create the port forward with the following command:
 ```
-kubectl port-forward <WEBSERVER_POD_NAME> 443:8443 -n <BLACK DUCK NAMESPACE>
+kubectl -n <BLACK DUCK NAMESPACE> port-forward <WEBSERVER_POD_NAME> 443:8443
 ```
 The command above will ensure that traffic sent to port 443 on the local host will be forwarded to port 8443 of the webserver pod.
 
