@@ -8,6 +8,7 @@
 - [[Upgrading and Deleting Black Duck Servers]]
 - [[Black Duck Installation Parameters]]
 - [[Database Considerations]]
+- [[Persistent Volume Considerations]]
 - [[Pushing Black Duck Images to a Secure Registry]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
 - [[Viewing the Black Duck Web UI]]
