@@ -13,7 +13,7 @@ See the sections below for information about sizing and characteristics of your 
 Generally, a Black Duck deployment will require **200 GB** of persistent-space, at minimum.  Substantially more could be required for larger Black Duck deployments. There are three components of Black Duck that consume persistent storage:
 1. [Postgres Database](#postgres-database)
 1. [Black Duck Binary Analysis](#black-duck-binary-analysis) (optional)
-1. [General Black Duck infrastructure](#general-black-duck-infrastructure]
+1. [General Black Duck Infrastructure](#general-black-duck-infrastructure)
 
 Each is described, below.
 
