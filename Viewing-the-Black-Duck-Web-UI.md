@@ -56,7 +56,7 @@ kubectl get service webserver-np -n <BLACK DUCK NAMESPACE>
 ```
 The number after the colon is the node port. Combine the IP address and the port to create the URL.
 
-Important note: If you use the node-port approach, you must set `PUBLIC_HUB_WEBSERVER_HOST` value as described in the [[Common Configuration Tasks]] page.
+Important note: If you use the node-port approach, you must set `PUBLIC_HUB_WEBSERVER_HOST` to the node-port value using the instructions given in the [[Common Configuration Tasks]] page.
 
 ## For More Information
 
