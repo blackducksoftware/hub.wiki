@@ -24,6 +24,7 @@ _Load Balancer_
 The preferred mechanism is to use the load balancer.  You should be able to use the load-balancer approach if you are deploying in:
 * a public cloud
 * a private cloud managed with OpenStack
+
 Consult your cluster administrator to determine whether you are able to use leverage a load balancer.  (Environments like MiniKube do not support load balancers.)
 
 If you can use a load balancer, run the following command to get the external IP address of the Black Duck web server:
