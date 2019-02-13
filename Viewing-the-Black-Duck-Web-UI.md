@@ -23,7 +23,7 @@ _Load Balancer_
 
 The preferred mechanism is to use the load balancer.  You should be able to use the load-balancer approach if you are deploying in:
 * a public cloud
-* a private cloud managed with a system like OpenStack
+* a private cloud managed with a cloud provider (e.g., OpenStack)
 
 Consult your cluster administrator to determine whether you are able to leverage a load balancer.  (Environments like MiniKube do not support load balancers.)
 
