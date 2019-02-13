@@ -23,7 +23,7 @@ Each is discussed, below. Work with your database administrators to find the sol
 
 Using a persistent volume provides immediate recovery in the event the database container is lost. The cost is potentially reduced performance, and also, the need to properly configure and maintain the persistent volume claim. Failures in the underlying persistent volume can cause failures in the Black Duck Database.
 
-This option is discussed under "Persistent Storage" in the [[Black Duck Installation Parameters]] page.
+This option is discussed in both the [[Persistent Volume Considerations]] page and in the "Persistent Storage" section in the [[Black Duck Installation Parameters]] page.
 
 #### External Databases
 
