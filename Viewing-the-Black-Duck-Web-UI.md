@@ -17,10 +17,41 @@ The Web UI's address will appear in the returned list in the **HOST/PORT** field
 
 #### On Kubernetes
 
-By default, Synopsys Operator will create a load balancer that will expose your Black Duck UI outside the cluster. To get the external IP address of the Black Duck web server, run the following command:
+By default, Synopsys Operator will create both a [load balancer](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/) and a [node port](https://kubernetes.io/docs/concepts/services-networking/service/#nodeport) that can be leveraged to view your Black Duck UI outside the cluster. 
+
+_Load Balancer_
+
+The preferred mechanism is to use the load balancer.  You should be able to use the load-balancer approach if you are deploying in:
+* a public cloud
+* a private cloud managed with OpenStack
+Consult your cluster administrator to determine whether you are able to use leverage a load balancer.  (Environments like MiniKube do not support load balancers.)
+
+If you can use a load balancer, run the following command to get the external IP address of the Black Duck web server:
 ```
 kubectl get service webserver-lb -n <BLACK DUCK NAMESPACE>
 ```
+
+_Node Port_
+
+If you cannot use a load balancer, you can leverage the node port to view the Black Duck web server outside the cluster.
+
+A Node Port is a port opened on all nodes in your cluster; the node port for the Black Duck web server redirects all traffic to any node at that port to the web server.  Because the port is opened on all nodes, the URL for the web server is simply:
+
+https://<IP address of any node in your cluster>:<nodeport>
+
+To get the IP address of a node, first run:
+```
+kubectl get nodes
+```
+Then, for any of the nodes, run:
+```
+kubectl describe node <node>
+```
+This will give the IP address of that node.  To get the node port value, type:
+```
+kubectl get service webserver-np -n <BLACK DUCK NAMESPACE>
+```
+The number after the colon is the node port.
 
 ## For More Information
 
