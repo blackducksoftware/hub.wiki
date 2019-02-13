@@ -1,6 +1,6 @@
 ## Introduction
 
-Synopsys Operator can create a persistent volume claim that ensures that Black Duck data persists even if Black Duck's containers are stopped and restarted.
+Synopsys Operator can create persistent volume claims that ensure that Black Duck data persists even if Black Duck's containers are stopped and restarted.
 
 Note: If persistent storage is not used, then Black Duck will use "emptyDir" for storage. emptyDir is not guaranteed to persist across container restarts. As such, emptyDir is fine for demonstrations, evaluations, proof-of-concepts, and ephemeral Black Duck deployments, but is not suitable for production Black Duck usage.
 
@@ -37,4 +37,4 @@ You can either provision a number of **static** persistent volumes, or, you can 
 
 Regardless of whether you choose static or dynamic volumes, please note that the Black Duck deployment will claim around a dozen persistent volumes for the systems listed in the previous section.
 
-Also note that persistent volumes must be defined as "ReadWriteOnce". This ensures that data cannot be shared across pods.
+Also note that persistent volumes must be defined as "**ReadWriteOnce**". This ensures that data cannot be shared across pods.
