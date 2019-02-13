@@ -21,19 +21,27 @@ Note: If you wish to modify the configuration of a Kubernetes/OpenShift Black Du
 ## Sample Configuration Tasks
 
 The following use cases are covered:
-* [Web Server Hosts and Ports](#web-server-hosts-and-ports)
+* [Web Server Hostname](#web-server-hostname)
+* [Web Server Ports](#web-server-ports)
 * [Secrets and Passwords](#secrets-and-passwords)
 * [Proxies](#proxies)
 * [Authenticated Proxy Passwords](#authenticated-proxy-passwords)
 
-#### Web Server Hosts and Ports
+#### Web Server Hostname
 
-By default, Black Duck's web server (nginx) is publicly available on localhost port 443, and internal communication is through port 8443. When the web server starts up, if it does not have certificates configured it will generate an HTTPS certificate. The webserver hostname will be served as a Subject Alternative Name (SAN) within the default certificate. Although keeping the default ports is recommended, the public hostname value should be changed to match the hostname that users enter in their browser when accessing Black Duck. Otherwise, the certificate will only have the service name to use as the host name, and the browser may be unwilling to complete the TLS connection to the Black Duck Web Server.
+If the Black Duck web server does not have a certificate pre-configured, the web server will generate a self-signed HTTPS certificate when the web server is first initialized. If the public hostname of the webserver is not contained in the Subject Alternative Name (SAN) of this certificate, then the browser may be unwilling to complete the TLS connection to the Black Duck Web Server. To avoid this issue, you should set the `PUBLIC_HUB_WEBSERVER_HOST` value to match the hostname that users enter in their browser when accessing Black Duck.
 
-The environment variables to change are:
-* PUBLIC_HUB_WEBSERVER_HOST=LOCALHOST
+#### Web Server Ports
+
+By default, Black Duck's web server (nginx) is publicly available on localhost port 443, and internal communication is through port 8443. Although keeping the default ports is generally recommended, you can change these values with the following two environment variables:
 * PUBLIC_HUB_WEBSERVER_PORT=443
 * HUB_WEBSERVER_PORT=8443
+
+Important Note: If you intend to access the Black Duck web UI through a Node Port (see [[Viewing the Black Duck Web UI]] for details), then you *must* set the `PUBLIC_HUB_WEBSERVER_PORT` value to your nodeport value.  To get the node port value, type:
+```
+kubectl get service webserver-np -n <BLACK DUCK NAMESPACE>
+```
+The number after the colon is the node port. Combine the IP address and the port to create the URL.
 
 Note: If the container port is modified, any health check URL references should also be modified using the updated container port value.
 
