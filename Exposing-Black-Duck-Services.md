@@ -1,16 +1,32 @@
 ## Exposing Black Duck Services in Kubernetes and OpenShift
 
-By default, the Black Duck services you install in a Kubernetes or OpenShift cluster will be accessible only from inside the cluster. This page describes how to make Black Duck services available outside your cluster.
+Kubernetes and OpenShift give you the power to determine which services are exposed outside your cluster and which are not.
+
+When you install Black Duck using Synopsys Operator, by default the Black Duck web server (UI) will be exposed, and all other services will be hidden.
+
+You may wish to change this default configuration. This page describes how to do so.
 
 Note: Because there are security considerations when exposing services, please consult your cluster administrator before exposing Black Duck services to the outside world.
 
 ## Use Cases
 
-Generally, the two services you might want to expose are the webserver (NGINX) and the database (Postgres). Exposing NGINX will allow you to view the Black Duck web UI from outside the cluster, and exposing Postgres would allow for querying the Black Duck database from outside the cluster.
+Generally, the two services you might want to be exposed are the webserver (NGINX) and the database (Postgres). Exposing NGINX allows you to view the Black Duck web UI from outside the cluster, and exposing Postgres allows for querying the Black Duck database from outside the cluster.
 
-## Mechanisms
+## Hiding a service
 
-There are multiple mechanisms for exposing a service in Kubernetes/OpenShift.  Each is described, below.
+As stated above, Synopsys Operator exposes the Black Duck web UI outside the cluster by default. There are actually two mechanisms that are used to expose the service: a [load balancer](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/), and a [node port](https://kubernetes.io/docs/concepts/services-networking/service/#nodeport).  (These two mechanisms are described in the [[Viewing the Black Duck Web UI]] page.)
+
+If you decide that, for security purposes (or other purposes), you would like to remove either the web server's load balancer or the node port, respectively, use one of the following commands:
+```
+kubectl -n <NAMESPACE> delete service webserver-lb
+kubectl -n <NAMESPACE> delete service webserver-np
+```
+
+These will ensure that the Black Duck web UI is not visible outside the cluster.
+
+## Exposing a service
+
+There are multiple mechanisms for exposing a service in Kubernetes/OpenShift. Although you should not have to run the commands listed below for the Black Duck web server (as it is exposed by default), you may want to run similar commands to expose the Postgres service.  These commands might also come in handy if you hide the webserver and later want to re-expose it.
 
 #### Cloud Load Balancer
 
@@ -24,11 +40,13 @@ The above command will create a Network Load Balancer that provides a single IP 
 
 #### NodePorts
 
-You can also expose Black Duck services with a NodePort.  NodePorts open up a particular port on all the nodes in your cluster. NodePorts are a reasonable option for small clusters.  If you use this option, make sure to export `HUB_WEBSERVER_HOST` and `HUB_WEBSERVER_PORT` as needed.
+You can also expose Black Duck services with a NodePort.  NodePorts open up a particular port on all the nodes in your cluster. NodePorts are a reasonable option for small clusters.
 
 ```
 kubectl expose --namespace=myhub deployment webserver --type=NodePort --port=443 --target-port=8443 --name=nginx-gateway
 ```
+
+Important Note: If you use this option to expose the Black Duck web server, you **must** set `PUBLIC_HUB_WEBSERVER_PORT` to the node-port value using the instructions given in the [[Common Configuration Tasks]] page.
 
 #### Port Forwarding
 
