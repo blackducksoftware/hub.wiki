@@ -54,7 +54,7 @@ This will give the IP address of that node.  To get the node port value, type:
 ```
 kubectl get service webserver-np -n <BLACK DUCK NAMESPACE>
 ```
-The number after the colon is the node port.
+The number after the colon is the node port. Combine the IP address and the port to create the URL.
 
 Important note: If you use the node-port approach, you must set `PUBLIC_HUB_WEBSERVER_HOST` value as described in the [[Common Configuration Tasks]] page.
 
