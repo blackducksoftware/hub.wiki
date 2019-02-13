@@ -30,8 +30,9 @@ kubectl get pods -n <BLACK DUCK NAMESPACE>
 
 Once you have the pod name, create the port forward with the following command:
 ```
-kubectl port-forward <WEBSERVER_POD_NAME> 443:443 -n <BLACK DUCK NAMESPACE>
+kubectl port-forward <WEBSERVER_POD_NAME> 443:8443 -n <BLACK DUCK NAMESPACE>
 ```
+The command above will ensure that traffic sent to port 443 on the local host will be forwarded to port 8443 of the webserver pod.
 
 The Web UI can then be accessed at "http://localhost:443".
 
