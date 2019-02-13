@@ -71,11 +71,11 @@ If you would like this Black Duck instance to receive OpsSight Connector scan da
 
 ## Persistent Storage
 
-Synopsys Operator can create a persistent volume claim that will ensure that Black Duck's database persists even if its Postgres container is stopped and restarted. To enable use of persistent volumes by Black Duck, check the "Persistent Storage" checkbox in the Synopsys Operator Console UI. If editing the example JSON files, set "persistentStorage: true".
+Synopsys Operator can create persistent volume claims that will ensure that Black Duck's data persists even if its containers are stopped and restarted. For a full discussion of this complex topic, see the [[Persistent Volume Considerations]] page.
 
-Note: If Persistent Storage is not set, then Black Duck will use emptyDir for storage. emptyDir is not guaranteed to persist across container restarts. As such, emptyDir is fine for demonstrations, evaluations, proof-of-concepts, and ephemeral Black Duck deployments, but is not suitable for _production_ Black Duck usage.
+To enable use of persistent volumes by Black Duck, check the "Persistent Storage" checkbox in the Synopsys Operator Console UI. If editing the example JSON files, set "persistentStorage: true".
 
-If Persistent Storage is set to true, you must also provide the following values:
+If Persistent Storage is enabled, you must also provide the following values:
 
   #### "PVC Storage Class" / "pvcStorageClass"
   If you have multiple classes (types) of persistent volumes defined in your cluster, you can specify the class of storage for the volume that is claimed by Black Duck. In the Synopsys Operator Console UI, the "PVC Storage Class" drop-down selector will be populated with the storage classes defined in your cluster, and you can simply select one. If using JSON files, the "pvcStorageClass" value must be set to the exact name of the storage class. To see the names of defined storage classes, use the command:
