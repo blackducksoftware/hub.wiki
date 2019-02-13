@@ -30,6 +30,25 @@ You can also expose Black Duck services with a NodePort.  NodePorts open up a pa
 kubectl expose --namespace=myhub deployment webserver --type=NodePort --port=443 --target-port=8443 --name=nginx-gateway
 ```
 
+#### Port Forwarding
+
+Given that Synopsys Operator sets up both Load Balancers and Node Ports, you should never need to set up Port Forwarding to access a Black Duck service. That said, there are a few isolated cases where you might want to set up port forwarding - for example, if you either disable your load balancer or suspect that your configured load balancer is not working properly.
+
+In these limited cases, follow these instructions to set up a port forward.  (The example below shows how to expose your Black Duck web service using a port forward.)
+
+First, get the webserver's pod name using the following command:
+```
+kubectl get pods -n <BLACK DUCK NAMESPACE>
+```
+
+Once you have the pod name, create the port forward with the following command:
+```
+kubectl port-forward <WEBSERVER_POD_NAME> 443:8443 -n <BLACK DUCK NAMESPACE>
+```
+The command above will ensure that traffic sent to port 443 on the local host will be forwarded to port 8443 of the webserver pod.
+
+The Web UI can then be accessed at "http://localhost:443".
+
 #### OpenShift routers
 
 Your administrator can help you define a route if you're using OpenShift.  Make sure to turn on TLS passthrough if going down this road.  You will then likely access your cluster at an URL that OpenShift defined for you, available in the `Routes` UI of your OpenShift console's webapp.
