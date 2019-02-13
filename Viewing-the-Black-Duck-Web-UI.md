@@ -38,7 +38,9 @@ If you cannot use a load balancer, you can leverage the node port to view the Bl
 
 A Node Port is a port opened on all nodes in your cluster; the node port for the Black Duck web server redirects all traffic to any node at that port to the web server.  Because the port is opened on all nodes, the URL for the web server is simply:
 
+```
 https://<IP address of any node in your cluster>:<nodeport>
+```
 
 To get the IP address of a node, first run:
 ```
@@ -53,6 +55,8 @@ This will give the IP address of that node.  To get the node port value, type:
 kubectl get service webserver-np -n <BLACK DUCK NAMESPACE>
 ```
 The number after the colon is the node port.
+
+Important note: If you use the node-port approach, you must set `PUBLIC_HUB_WEBSERVER_HOST` value as described in the [[Common Configuration Tasks]] page.
 
 ## For More Information
 
