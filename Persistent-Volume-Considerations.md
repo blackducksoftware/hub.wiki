@@ -19,7 +19,7 @@ Each is described, below.
 
 #### Postgres Database
 
-The vast majority of disk space is consumed by the Back Duck Postgres database container.  At minimum, your database will require **150 GB** of space, but for large-scale deployments (many scans per day with scans stored for long periods of time) **1000 GB** or more could be required. Work with Black Duck support to determine what size is right for your deployment.  See also the [[Database Considerations]] section.
+The vast majority of disk space is consumed by the Back Duck Postgres database container.  At minimum, your database will require **150 GB** of space, but for large-scale deployments (many scans per day with scans stored for long periods of time) **1000 GB** or more could be required. Work with Black Duck support to determine what size is right for your deployment.  See also the [[Database Considerations]] page.
 
 #### Black Duck Binary Analysis
 
