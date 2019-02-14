@@ -10,6 +10,7 @@
 - [[Database Considerations]]
 - [[Persistent Volume Considerations]]
 - [[Pushing Black Duck Images to a Secure Registry]]
+- [[Creating an Image Pull Secret]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
 
 ## Configuration
