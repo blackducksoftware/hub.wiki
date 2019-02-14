@@ -1,6 +1,6 @@
 ## Creating an Image Pull Secret
 
-In order to pull Black Duck installation images from a secured, private registry, you must create an "image pull secret," which contains the credentials needed to pull the images from the registry.
+In order to pull Black Duck installation images from a secured, private registry, you must create an "image pull secret," which contains the credentials needed to pull the images from the registry. (See [[Pushing Black Duck Images to a Secure Registry]] for instructions on putting the Black Duck images in the registry.)
 
 #### Docker Login
 
