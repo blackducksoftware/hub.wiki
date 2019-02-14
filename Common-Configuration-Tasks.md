@@ -22,7 +22,7 @@ Note: If you wish to modify the configuration of a Kubernetes/OpenShift Black Du
 
 The following use cases are covered:
 * [Web Server Hostname](#web-server-hostname)
-* [Web Server Ports](#web-server-ports)
+* [Public Web Server Port](#public-web-server-port)
 * [Secrets and Passwords](#secrets-and-passwords)
 * [Proxies](#proxies)
 * [Authenticated Proxy Passwords](#authenticated-proxy-passwords)
@@ -31,19 +31,15 @@ The following use cases are covered:
 
 If the Black Duck web server does not have a certificate pre-configured, the web server will generate a self-signed HTTPS certificate when the web server is first initialized. If the public hostname of the webserver is not contained in the Subject Alternative Name (SAN) of this certificate, then the browser may be unwilling to complete the TLS connection to the Black Duck Web Server. To avoid this issue, you should set the `PUBLIC_HUB_WEBSERVER_HOST` value to match the hostname that users enter in their browser when accessing Black Duck.
 
-#### Web Server Ports
+#### Public Web Server Port
 
-By default, Black Duck's web server (nginx) is publicly available on localhost port 443, and internal communication is through port 8443. Although keeping the default ports is generally recommended, you can change these values with the following two environment variables:
-* PUBLIC_HUB_WEBSERVER_PORT=443
-* HUB_WEBSERVER_PORT=8443
+By default, Black Duck's web server (nginx) is publicly available on localhost port 443.  Although keeping the default port is generally recommended, there are a few circumstances in which you must change this port value.
 
-Important Note: If you intend to access the Black Duck web UI through a Node Port (see [[Viewing the Black Duck Web UI]] for details), then you *must* set the `PUBLIC_HUB_WEBSERVER_PORT` value to your nodeport value.  To get the node port value, type:
+The most common scenario for needing to change the public web server port is if you intend to access the Black Duck web UI through a **Node Port** (see [[Viewing the Black Duck Web UI]] for details).  In this case, you *must* set the `PUBLIC_HUB_WEBSERVER_PORT` value to your nodeport value.  To get the node port value, type:
 ```
 kubectl get service webserver-np -n <BLACK DUCK NAMESPACE>
 ```
 The number after the colon is the node port. Combine the IP address and the port to create the URL.
-
-Note: If the container port is modified, any health check URL references should also be modified using the updated container port value.
 
 #### Secrets and Passwords
 
@@ -58,6 +54,8 @@ To update a password for a Black Duck instance installed using Synopsys Operator
 Note: Once the Black Duck instance is restarted, you can see all the secrets with the following standard Kubernetes command:
 
 `kubectl get secrets -n <black-duck-namespace>`
+
+(This will show the secrets, but not the values.)
 
 #### Proxies
 
