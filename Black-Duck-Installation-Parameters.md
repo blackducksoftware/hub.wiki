@@ -236,7 +236,14 @@ By default, Liveness Probes are disabled. To enable the Liveness Probes, either 
 
 By default, Synopsys Operator will pull images from Docker Hub.  If you wish to pull images from a secure registry you must first put the Black Duck images in that registry.  For instructions, see [Pushing Operator Images to a Secure Registry](https://github.com/blackducksoftware/synopsys-operator/wiki/Pushing-Operator-Images-to-a-Secure-Registry).
 
-Once the Black Duck images are in the secure registry, you can edit the image  data to point to that registry.  
+Once the Black Duck images are in the secure registry, you must do several things, listed below.
+
+#### Docker Login
+
+First, you must "Docker login" to the private registry and verify the credentials are updated in your docker config file. To do so, see the instructions under [Secure Registry Login](https://github.com/blackducksoftware/synopsys-operator/wiki/Secure-Registry-Login).
+
+#### Edit image tags
+you can edit the image  data to point to that registry.  
 
 If using the Console UI, go to the Container Image Tags section, and edit the values, adhering to the following format:
 ```
