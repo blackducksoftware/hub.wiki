@@ -43,17 +43,19 @@ kubectl create secret generic custom-registry-pull-secret --from-file=.dockercon
 
 #### Link the image pull secret to service accounts
 
-Run the following command to link the image-pull secret to the default service account:
+Run the following command to link the image pull secret to the default service account:
 ```
-kubectl patch serviceaccount default -p "{\"imagePullSecrets\":[{\"name\":\"custom-registry-pull-secret\"}]}" -n <<NAMESPACE>>
+kubectl patch serviceaccount default -p "{\"imagePullSecrets\":[{\"name\":\"custom-registry-pull-secret\"}]}" -n <<BLACK_DUCK_NAMESPACE>>
 ``` 
 
-Next, create the Black Duck service account (this is necessary 
-
-
-
-
+Next, if you plan to use Black Duck Binary Analysis (BDBA), then you must create an additional service account and link it to the image pull secret.  This is necessary because BDBA requires elevated privileges.
 
 ```
-kubectl patch serviceaccount <<SERVICE_ACCOUNT_NAME>> -p "{\"imagePullSecrets\":[{\"name\":\"custom-registry-pull-secret\"}]}" -n <<NAMESPACE>>
+kubectl create sa <<BLACK_DUCK_NAMESPACE>> -n <<BLACK_DUCK_NAMESPACE>>
+```
+This creates a service account with the same name as the Black Duck namespace.
+
+Now, link the image pull secret to the elevated service account you just created:
+```
+kubectl patch serviceaccount <<BLACK_DUCK_NAMESPACE>> -p "{\"imagePullSecrets\":[{\"name\":\"custom-registry-pull-secret\"}]}" -n <<NAMESPACE>>
 ``` 
