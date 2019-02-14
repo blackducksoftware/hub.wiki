@@ -41,7 +41,9 @@ Next, create the image pull secret:
 kubectl create secret generic custom-registry-pull-secret --from-file=.dockerconfigjson="<<DOCKER_CONFIG_PATH>>" --type=kubernetes.io/dockerconfigjson -n <<BLACK_DUCK_NAMESPACE>>
 ```
 
-Next, link the image-pull secret to the default service account:
+#### Link the image pull secret to service accounts
+
+Run the following command to link the image-pull secret to the default service account:
 ```
 kubectl patch serviceaccount default -p "{\"imagePullSecrets\":[{\"name\":\"custom-registry-pull-secret\"}]}" -n <<NAMESPACE>>
 ``` 
