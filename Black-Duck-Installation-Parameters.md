@@ -240,10 +240,11 @@ Once the Black Duck images are in the secure registry, you must do several thing
 
 #### Docker Login
 
-First, you must "Docker login" to the private registry and verify the credentials are updated in your docker config file. To do so, see the instructions under [Secure Registry Login](https://github.com/blackducksoftware/synopsys-operator/wiki/Secure-Registry-Login).
+See the [[Creating an Image Pull Secret]] page for guidance creating an image pull secret, which will store the credentials needed to access the secure registry.
 
 #### Edit image tags
-you can edit the image  data to point to that registry.  
+
+Now that you have the Black Duck images in the secure registry and have created the image pull secret, you can now edit the images tags to point to that registry.  
 
 If using the Console UI, go to the Container Image Tags section, and edit the values, adhering to the following format:
 ```
