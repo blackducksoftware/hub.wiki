@@ -11,10 +11,10 @@
 - [[Persistent Volume Considerations]]
 - [[Pushing Black Duck Images to a Secure Registry]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
-- [[Viewing the Black Duck Web UI]]
 
 ## Configuration
 - [[Common Configuration Tasks]]
+- [[Viewing the Black Duck Web UI]]
 - [[Exposing Black Duck Services]]
 - [[Initializing an External Database]]
 - [[Black Duck Reporting Database]]
