@@ -193,7 +193,7 @@ If editing a JSON file, make sure your "spec" stanza has text of the form:
 
 ## Disabling IPv6
 
-Black Duck requires IPv6 to be enabled in order to function properly. If you want to install a Black Duck instance in a cluster that has IPv6 disabled, then two Environment Variables must be set.
+Black Duck expects IPv6 to be enabled in order to function properly. If you want to install a Black Duck instance in a cluster that has IPv6 disabled, then two environment variables must be set.
 
 If using the Console UI, then:
 1. Edit "IPV4_ONLY" and set the value to "1".
