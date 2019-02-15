@@ -10,7 +10,7 @@ Black Duck requires a utility called [Synopsys Operator](https://synopsys.atlass
 If you do not already have Synopsys Operator installed, go to the [Synopsys Operator Installation Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsys-Operator-Installation-Guide) and follow the instructions to install it, then proceed with the Black Duck installation steps.
 
 #### Cluster Requirements
-This default version of Black Duck installed by this version of Synopsys Operator supports the following versions of Kubernetes and OpenShift:
+This version of Black Duck supports the following versions of Kubernetes and OpenShift:
 * Kubernetes 1.9.1 - 1.13
 * OpenShift 3.6 - 3.10
 
