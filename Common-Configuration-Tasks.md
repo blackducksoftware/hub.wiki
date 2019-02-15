@@ -21,11 +21,16 @@ Note: If you wish to modify the configuration of a Kubernetes/OpenShift Black Du
 ## Sample Configuration Tasks
 
 The following use cases are covered:
+* [Disabling IPv6](#disabling-ipv6)
 * [Web Server Hostname](#web-server-hostname)
 * [Public Web Server Port](#public-web-server-port)
 * [Secrets and Passwords](#secrets-and-passwords)
 * [Proxies](#proxies)
 * [Authenticated Proxy Passwords](#authenticated-proxy-passwords)
+
+#### Disabling IPv6
+
+Certain Kubernetes environments, like Pivotal Container Service (PKS), do not properly support IPv6. Black Duck expects IPv6 to be enabled, and requires certain configuration to function in environments where IPv6 is disabled. If you want Black Duck to run in an environment where IPv6 is disabled, you must edit the `IPv4_ONLY` and `BLACKDUCK_HUB_SERVER_ADDRESS` environment variables (as discussed in the "Disabling IPv6" section of the [[Black Duck Installation Parameters]] page) using the [General Configuration Procedure](#general-configuration-procedure), above.
 
 #### Web Server Hostname
 
