@@ -10,7 +10,11 @@ Black Duck requires a utility called [Synopsys Operator](https://synopsys.atlass
 If you do not already have Synopsys Operator installed, go to the [Synopsys Operator Installation Guide](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsys-Operator-Installation-Guide) and follow the instructions to install it, then proceed with the Black Duck installation steps.
 
 #### Cluster Requirements
-A Black Duck instance requires the following:
+This default version of Black Duck installed by this version of Synopsys Operator supports the following versions of Kubernetes and OpenShift:
+* Kubernetes 1.9.1 - 1.13
+* OpenShift 3.6 - 3.10
+
+Generally, a Black Duck instance requires the following:
 
 * The ability to provision a Linux cloud or compute infrastructure that runs Docker containers and has at least an allocatable 32GB of memory and 16 cores
 * The ability to expose Black Duck services so that they can be reached from outside your cluster
@@ -18,7 +22,7 @@ A Black Duck instance requires the following:
 
 ## Before You Begin
 
-Before you start the Black Duck installation, it is recommended you give some thought to the management of Black Duck's database. Check out the [[Database Considerations]] section for guidance.
+Before you start the Black Duck installation, it is recommended you give some thought to the management of Black Duck data. Check out the [[Persistent Volume Considerations]] and [[Database Considerations]] pages for guidance.
 
 ## Installation Procedure
 
