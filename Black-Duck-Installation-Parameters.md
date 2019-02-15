@@ -262,8 +262,9 @@ registry.connect.redhat.com/blackducksoftware/blackduck-cfssl:1.0.0
 ## Changing the Black Duck Version
 
 If you wish to either:
-1. install a version of Black Duck different from the defaults in the console UI / JSON files, or,
-1. upgrade a Black Duck server to a new version
+* install a version of Black Duck different from the defaults in the console UI / JSON files, or,
+* upgrade a Black Duck server to a new version
+
 then you must do two things:
 1. edit the HUB_VERSION environment variable
 1. edit the Image Tags
