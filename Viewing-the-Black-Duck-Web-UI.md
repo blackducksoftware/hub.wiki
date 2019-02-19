@@ -44,22 +44,38 @@ A Node Port is a port opened on all nodes in your cluster; the node port for the
 https://<IP address of any node in your cluster>:<nodeport>
 ```
 
-If not running minikube/minishift, then to get the external IP address of a node, first run:
+First, to get the port portion of the URL, type:
 ```
-kubectl get nodes
-```
-
-Then, for any of the nodes, run:
-```
-kubectl describe node <node>
+kubectl get -o jsonpath=“{.spec.ports[0].nodePort}” services webserver-np -n <BLACK DUCK NAMESPACE>
 ```
 
-This will give the IP address of that node.  To get the node port value, type:
+(Alternatively, you can get this port from the Synopsys Operator console UI.)
+
+Next, you must get the IP address portion of the URL. How you do this depends on whether you are using minikube/minishift.
+
+_If **not** running minikube/minishift_
+
+If the cluster is externally exposed (for example, AWS, Google Cloud), then to get the external IP addresses of the nodes in your cluster, run:
 ```
-kubectl get service webserver-np -n <BLACK DUCK NAMESPACE>
+kubectl get nodes -o jsonpath=‘{ $.items[*].status.addresses[?(@.type==“ExternalIP”)].address }’
 ```
 
-The number after the colon is the node port. Combine the IP address and the port to create the URL.
+If the cluster is not externally exposed, then to get the IP address that will be accessible only within your cluster network, run the following command:
+```
+kubectl describe pod <<WEBSERVER_POD_NAME>> -n <<BLACKDUCK_NAMESPACE>>
+```
+
+(The IP address will be provided in the "Node" value.
+
+_If running minikube/minishift_
+
+If you are running minikube or minishift, then the entire cluster exists on your local machine, and there are no IP addresses exposed outside your machine.  Therefore, you need to use the following commands to grab the IP address that is valid/visible when used on your local machine:
+
+```minikube ip```
+or
+```minishift ip```
+
+Combine the IP address and the port to create the URL.
 
 Important note: If you use the node-port approach, you **must** set `PUBLIC_HUB_WEBSERVER_PORT` to the node-port value using the instructions given in the [[Common Configuration Tasks]] page.
 
