@@ -28,6 +28,8 @@ The following use cases are covered:
 * [Proxies](#proxies)
 * [Authenticated Proxy Passwords](#authenticated-proxy-passwords)
 
+For help with other configuration tasks, see the links under the "Configuration" in the sidebar on the right.
+
 #### Disabling IPv6
 
 Certain Kubernetes environments, like Pivotal Container Service (PKS), do not properly support IPv6. Black Duck expects IPv6 to be enabled, and requires certain configuration to function in environments where IPv6 is disabled. If you want Black Duck to run in an environment where IPv6 is disabled, you must edit the `IPv4_ONLY` and `BLACKDUCK_HUB_SERVER_ADDRESS` environment variables (as discussed in the "Disabling IPv6" section of the [[Black Duck Installation Parameters]] page) using the [General Configuration Procedure](#general-configuration-procedure), above.
