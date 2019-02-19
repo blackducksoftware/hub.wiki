@@ -24,4 +24,4 @@ In this case, it is likely that there simply aren't enough resources on your clu
 
 ## External database passwords and secrets
 
-If at any time the credentials to your Postgres instance change, you'll need to make sure to update all the (two) secrets for it.  You will see lots of error logs in the webapp, jobrunner, and hub-scan services mentioning that JDBC failures to connect have occurred. Updating the secrets should automatically fix the problem once the containers restart (see [[Secrets and Passwords]] for help here.
+If at any time the credentials to your Postgres instance change, you'll need to make sure to update all the (two) secrets for it.  You will see lots of error logs in the webapp, jobrunner, and hub-scan services mentioning that JDBC failures to connect have occurred. Updating the secrets should automatically fix the problem once the containers restart. (See [[Black Duck Installation Parameters]] for help here.)
