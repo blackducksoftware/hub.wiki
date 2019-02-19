@@ -9,7 +9,7 @@ There are 3 things to keep in mind for your Ingress controllers.  You must:
 - configure the 'proxy buffer' to be large enough to handle a large response header.
 - ensure that TLS is allowed through your ingress proxy.
 
-An Ingress resource that is created for the Hub on a happy cluster will look something like this:
+An Ingress resource that is created for Black Duck will look something like this:
 
 ```
 kind: Ingress
@@ -28,7 +28,7 @@ kind: Ingress
             servicePort: 8443
 ```
 
-The above deployment assumes that your Ingress is created dynamically for you, to point to the webserver deployment.  An alternative way to accomplish the same thing would be to explicitly point to the webserver service.
+The above deployment assumes that your Ingress is created dynamically for you to point to the webserver deployment.  An alternative way to accomplish the same thing would be to explicitly point to the webserver service.
 
 ```
 serviceName: webserver
