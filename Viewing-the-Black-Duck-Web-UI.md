@@ -81,4 +81,4 @@ Important note: If you use the node-port approach, you **must** set `PUBLIC_HUB_
 
 ## For More Information
 
-For more information about exposing Black Duck services outside the cluster, see the [Exposing Black Duck Services] page.
+For more information about exposing Black Duck services outside the cluster, see the [[Exposing Black Duck Services]] page.
