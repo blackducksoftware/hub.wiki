@@ -40,6 +40,10 @@ Note: If you wish to upgrade or delete an existing Black Duck server, see the [[
 
 Once the Black Duck installation process is complete (it may take several minutes), you can then launch the Black Duck Web UI and make other configuration changes as necessary.
 
+#### Changing Black Duck Credentials
+
+Your newly-installed Black Duck instance will be created with default credentials (username and password). Contact your authorized support representative if you do not know what those credentials are. It is highly recommended you change these default credentials after logging in the first time.
+
 #### Viewing the Black Duck Web UI
 
 See the [[Viewing the Black Duck Web UI]] for instructions.
