@@ -1,3 +1,5 @@
+This page has been deprecated. Please see the official Kubernetes Black Duck Installation Guide [here](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65765594/Black+Duck+Installation+Guide).
+
 ## Introduction
 
 Synopsys provides **Synopsys Operator** to simplify the deployment of Black Duck software in Kubernetes and OpenShift clusters.  In addition to deploying software, the Synopsys Operator also monitors and maintains the state of the software it deploys.
