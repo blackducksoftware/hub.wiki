@@ -1,3 +1,5 @@
+This page has been deprecated. Please see the official Kubernetes Black Duck Installation Guide [here](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65765594/Black+Duck+Installation+Guide).
+
 ## Introduction
 
 Before you install Black Duck, it is recommended that you take a moment to consider issues relating to persistence of your Black Duck data in your Kubernetes/OpenShift cluster.
