@@ -1,3 +1,5 @@
+This page has been deprecated. Please see the official Kubernetes Black Duck Installation Guide [here](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65765594/Black+Duck+Installation+Guide).
+
 This page describes how to make common configuration changes to a Black Duck deployment on Kubernetes/OpenShift **after** Black Duck is already installed. The instructions below generally relate to configuration changes that can be made via environment variables.
 
 Please note that if you are looking for help with setting certain parameters when installing a fresh instance of Black Duck, please see the [Black Duck Installation Parameters section](https://github.com/blackducksoftware/synopsys-operator/wiki/Black-Duck-Installation-Parameters) of the Synopsys Operator wiki.
