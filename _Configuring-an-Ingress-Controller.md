@@ -1,3 +1,5 @@
+This page has been deprecated. Please see the official Kubernetes Black Duck Installation Guide [here](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65765594/Black+Duck+Installation+Guide).
+
 ## Configuring an Ingress Controller in Kubernetes and OpenShift
 
 In order to set up an Ingress controller that allows connectivity to your cloud-native Black Duck deployment, you need to set up a TLS-based Ingress resource.
