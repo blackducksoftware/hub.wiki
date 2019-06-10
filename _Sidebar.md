@@ -39,4 +39,4 @@
 - [[_Secrets and Passwords]]
 - [[_Configuring Black Duck to Use an External Database]]
 - [[_Configuring Persistent Storage]]
-- [[_Scaling Black Duck]]
+- [[_Scaling Black Duck v0]]
