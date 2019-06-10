@@ -1,3 +1,5 @@
+This page has been deprecated. Please see the official Kubernetes Black Duck Installation Guide [here](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65765594/Black+Duck+Installation+Guide).
+
 ## Introduction
 
 When using Synopsys Operator to install a Black Duck instance, there are many parameters that can be provided to customize the installation.
