@@ -1,3 +1,5 @@
+This page has been deprecated. Please see the official Kubernetes Black Duck Installation Guide [here](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65765594/Black+Duck+Installation+Guide).
+
 ## Exposing Black Duck Services in Kubernetes and OpenShift
 
 Kubernetes and OpenShift give you the power to determine which services are exposed outside your cluster and which are not.
