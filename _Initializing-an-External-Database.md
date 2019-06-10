@@ -1,3 +1,5 @@
+This page has been deprecated. Please see the official Kubernetes Black Duck Installation Guide [here](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65765594/Black+Duck+Installation+Guide).
+
 ## Introduction
 
 Before an external database can be used by Black Duck, it must be initialized. The recommended procedure can be found under "Configuring an external PostgreSQL instance" in the Black Duck Compose installation documentation, which can be found [here](https://github.com/blackducksoftware/hub/tree/master/docs/en_US).
