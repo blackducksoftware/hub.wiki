@@ -28,7 +28,7 @@
 - [[_Exposing Black Duck Services]]
 - [[_Initializing an External Database]]
 - [[_Black Duck Reporting Database]]
-- [[_Scaling Black Duck]]
+- [[_Scaling Black Duck v1]]
 - [[_Configuring an Ingress Controller]]
 
 #### Very Old
