@@ -23,7 +23,7 @@
 - [[_Installing Black Duck in Clusters not Running the Operator]]
 
 #### Configuration
-- [[_Common Configuration Tasks v0]]
+- [[_Common Configuration Tasks]]
 - [[_Viewing the Black Duck Web UI]]
 - [[_Exposing Black Duck Services]]
 - [[_Initializing an External Database]]
@@ -35,7 +35,7 @@
 - [[_Installation Instructions]]
 - [[_Installation Quick Start]]
 - [[_Upgrade Instructions]]
-- [[_Common Configuration Tasks]]
+- [[_Common Configuration Tasks v0]]
 - [[_Secrets and Passwords]]
 - [[_Configuring Black Duck to Use an External Database]]
 - [[_Configuring Persistent Storage]]
