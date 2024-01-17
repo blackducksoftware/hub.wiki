@@ -10,4 +10,4 @@ See the sidebar on the right for assistance with a range of topics, including in
 
 ## Getting Started
 
-To get started deploying Black Duck on Kubernetes / OpenShift, see the [Black Duck Installation Guide](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65765594/Black+Duck+Installation+Guide) wiki page.
+To get started deploying Black Duck on Kubernetes / OpenShift, see the [Black Duck User Guide](https://sig-product-docs.synopsys.com/bundle/bd-hub/page/Welcome.html).
